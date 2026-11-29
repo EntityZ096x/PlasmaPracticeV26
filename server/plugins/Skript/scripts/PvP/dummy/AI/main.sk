@@ -10,11 +10,10 @@ function DummyAI(p: player):
         if {_npc}.isSpawned() is false:
             stop
 
-        {_npc}.faceLocation(location of {_p})
-
         #================ blocking ================
 
         if {dummy::%{_p}%::AI} is "blocking":
+            {_npc}.faceLocation(location of {_target})
             set {_npc}'s tool to a shield
             enchant {_npc}'s tool with unbreaking 3
 
@@ -25,9 +24,30 @@ function DummyAI(p: player):
         else:
             set npc using held item of {_npc} to false
 
+        #================ follow ================
+
+        if {dummy::%{_p}%::AI} is "follow":
+            {_npc}.faceLocation(location of {_target})
+            if {dummy::%{_p}%} is not set:
+                stop
+            if {_npc}.isSpawned() is false:
+                stop
+            set {_target} to {dummy::%{_p}%::target}
+            if {_target} is not set:
+                set {_target} to {_p}
+            if {_target} is not online:
+                set {_target} to {_p}
+            set food level of {_npc} to 10
+            if distance between {_npc} and {_target} > 3:
+                PlayerPathfind_step({_npc}, {_target}'s location)
+            else:
+                if {_npc} is on the ground:
+                    set gliding of {_npc} to false
+
         #================ agro.default ================
 
         if {dummy::%{_p}%::AI} is "agro.default":
+            {_npc}.faceLocation(location of {_target})
             if {dummy::%{_p}%} is not set:
                 stop
             if {_npc}.isSpawned() is false:

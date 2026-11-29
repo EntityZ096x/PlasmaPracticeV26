@@ -7,12 +7,17 @@ effect break shield of %player%:
 
 effect lunge %entity% with strength %number%:
     trigger:
-        if food level of expr-1 < 3:
-            stop
+        food level of expr-1 > 3
+        expr-1 is not in water
+        expr-1 is not in lava 
+        expr-1 is not gliding
+
         set {_v} to velocity of expr-1
         push expr-1 forwards at speed 0.458 * expr-2
         set velocity of expr-1 to vector(x-component of velocity of expr-1, y-component of {_v}, z-component of velocity of expr-1)
+        play sound "minecraft:item.spear.lunge_%ceiling(expr-2)%" in player category with volume 1 and pitch 1 at expr-1
         loop expr-2 times:
+            wait 2 ticks
             add -0.5 to food level of expr-1
 
 effect calculate and shoot %entity types% from %entity% to %location%:

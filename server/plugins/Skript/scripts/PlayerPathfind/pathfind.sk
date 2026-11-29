@@ -1,0 +1,166 @@
+effect pathfind %living entity% to %location% like a player:
+    trigger:
+        while distance between expr-1 and expr-2 > 2:
+            wait 1 tick
+
+            PlayerPathfind_step(expr-1, expr-2)
+
+        set gliding of expr-1 to false
+
+
+function PlayerPathfind_step(npc: living entity, loc: location):
+    set {_inair?} to true
+    loop all blocks in radius 3 of {_loc}:
+        if loop-value is not passable:
+            set {_inair?} to false
+    loop 13 times:
+        add -1 to y coordinate of {_loc}
+        if block at {_loc} is not passable:
+            set {_inair?} to false
+    add 13 to y coordinate of {_loc}    
+
+    if {PlayerPathfind::%{_npc}%::enderpearl} is dead:
+        delete {PlayerPathfind::%{_npc}%::enderpearl}
+
+    if {_npc} is on the ground:
+        set gliding of {_npc} to false
+
+    # ========================= DIRECT ===========================
+
+    if {_npc} has direct line of sight to {_loc}:
+        force {_npc} to look at {_loc}
+
+        # === destination not in air ===
+        if {_inair?} is false:
+            if {_npc} is gliding:
+                if {PlayerPathfind::%{_npc}%::elytraboostduration} is not set:
+                    set {PlayerPathfind::%{_npc}%::elytraboostduration} to now
+
+                if {PlayerPathfind::%{_npc}%::elytraboostduration} < now:
+                    if distance between {_npc} and {_loc} > 7:
+                        set {_npc}'s tool to a firework rocket
+                        wait 1 tick
+                        play sound "entity.firework_rocket.launch" with volume 1 and pitch 1 at {_npc}
+                        set {PlayerPathfind::%{_npc}%::elytraboostduration} to now + 1.5 seconds
+                        {_npc}.fireworkBoost()
+                stop
+
+            if HorizontalDistance(location of {_npc}, {_loc}) > 8:
+                if canJump({_npc}) is true:
+                    push {_npc} upwards at speed 0.5
+
+                if distance between {_npc} and {_loc} > 20:
+                    if {PlayerPathfind::%{_npc}%::enderpearl} is not set:
+                        if {_npc} doesn't have ender pearl on cooldown:
+                            loop all blocks in radius 3 of {_loc}:
+                                if loop-value is not passable:
+                                    set {_npc}'s tool to a ender pearl
+                                    wait 1 tick
+                                    calculate and shoot ender pearl from {_npc} to location of loop-value
+                                    set {PlayerPathfind::%{_npc}%::enderpearl} to last shot ender pearl
+                                    set item cooldown of ender pearl for {_npc} to 1 seconds
+                                    stop
+
+                if {_npc}'s food level < 3:
+                    if {PlayerPathfind::%{_npc}%::enderpearl} is not set:
+                        if {_npc} doesn't have ender pearl on cooldown:
+                            loop all blocks in radius 3 of {_loc}:
+                                if loop-value is not passable:
+                                    set {_npc}'s tool to a ender pearl
+                                    wait 1 tick
+                                    calculate and shoot ender pearl from {_npc} to location of loop-value
+                                    set {PlayerPathfind::%{_npc}%::enderpearl} to last shot ender pearl
+                                    set item cooldown of ender pearl for {_npc} to 1 seconds
+                                    stop loop
+                else:
+                    if {_npc} is not on the ground:
+                        if horizontalVelocity({_npc}) < 1:
+                            if {_npc}'s attack cooldown is not 1:
+                                set {_npc}'s tool to a wind charge
+                                wait 5 ticks
+
+                            set {_npc}'s tool to a netherite spear
+                            enchant {_npc}'s tool with lunge 3
+                            if (distance between {_npc} and {_loc} * 0.2) > 3:
+                                lunge {_npc} with strength 3
+                            else:
+                                lunge {_npc} with strength (distance between {_npc} and {_loc} * 0.2)
+                            make {_npc} swing hand
+                            wait 5 ticks
+                            set {_npc}'s tool to wind charge
+
+            else:
+                if {_loc}'s y coordinate - {_npc}'s y coordinate < 3:
+                    if {_loc}'s y coordinate - {_npc}'s y coordinate > -3:
+                        if canJump({_npc}) is true:
+                            push {_npc} upwards at speed 0.5
+                else:
+                    if block below {_npc} is not passable:
+                        if canJump({_npc}) is true:
+                            if {_npc} doesn't have wind charge on cooldown:
+                                set {_npc}'s tool to a wind charge
+                                set item cooldown of wind charge for {_npc} to 0.5 seconds
+                                wait 2 ticks
+                                set pitch of {_npc} to 90
+                                make {_npc} swing hand
+                                shoot a wind charge from {_npc}
+
+                                if canJump({_npc}) is true:
+                                    wait 2 ticks
+                                    push {_npc} upwards at speed 0.5
+                    else:
+                        if {PlayerPathfind::%{_npc}%::enderpearl} is not set:
+                            loop all blocks in radius 3 of {_loc}:
+                                if loop-value is not passable:
+                                    set {_npc}'s tool to a ender pearl
+                                    wait 1 tick
+                                    calculate and shoot ender pearl from {_npc} to location of loop-value
+                                    set {PlayerPathfind::%{_npc}%::enderpearl} to last shot ender pearl
+                                    stop loop
+
+            set {_ws} to walk speed of {_npc}
+            set {_multi} to 1
+
+            if food level of {_npc} > 3:
+                if {_npc} is not on the ground:
+                    add 0.65 to {_multi}
+                else:
+                    add 0.3 to {_multi}
+
+            if {_npc} is not on the ground:
+                add amplifier of speed of {_npc} * 0.2 to {_multi}
+
+            push {_npc} forwardsbutsideways at speed ({_ws} * {_multi} * 0.5 * (abs(pitch of {_npc}) * 2 + 1)) limited at speed {_ws} * {_multi}
+
+        # === destination in air ===
+        else:
+            if {_npc}'s chestplate is not a elytra:
+                set {_npc}'s tool to a elytra
+                enchant {_npc}'s tool with unbreaking 3
+                wait 2 ticks
+                make {_npc} swing hand
+                set {_npc}'s tool to {_npc}'s chestplate
+                set {_npc}'s chestplate to a elytra
+                enchant {_npc}'s chestplate with unbreaking 3
+                enchant {_npc}'s chestplate with mending
+                wait 2 ticks
+
+            if {_npc} is not gliding:
+                if {_npc} is not on the ground:
+                    set gliding of {_npc} to true
+                else:
+                    if canJump({_npc}) is true:
+                        push {_npc} upwards at speed 0.5
+                        wait 5 ticks
+                        set gliding of {_npc} to true
+
+            if {PlayerPathfind::%{_npc}%::elytraboostduration} is not set:
+                set {PlayerPathfind::%{_npc}%::elytraboostduration} to now
+
+            if {PlayerPathfind::%{_npc}%::elytraboostduration} < now:
+                if distance between {_npc} and {_loc} > 7:
+                    set {_npc}'s tool to a firework rocket
+                    wait 1 tick
+                    play sound "entity.firework_rocket.launch" with volume 1 and pitch 1 at {_npc}
+                    set {PlayerPathfind::%{_npc}%::elytraboostduration} to now + 1.5 seconds
+                    {_npc}.fireworkBoost()

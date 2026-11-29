@@ -1,7 +1,7 @@
 teleportenabled: true
 teleportauto: false
 godmode: false
-flymode: false
+flymode: true
 muted: false
 jailed: false
 ip-address: 127.0.0.1
@@ -17,26 +17,26 @@ timestamps:
   mute: 0
   jail: 0
   onlinejail: 0
-  logout: 1795770122589
-  login: 1795760168437
+  logout: 1795968312712
+  login: 1795963640876
 money: '136339.2587500001017'
 logoutlocation:
   world: 7b9c097a-ad9d-4d26-a7b2-881d0b9555ed
   world-name: KitPvP
-  x: -12.21046043451602
-  y: 72.0
-  z: 12.27806441974524
-  yaw: -135.14996337890625
-  pitch: 8.24998950958252
+  x: 25.746039143035922
+  y: 65.0
+  z: -94.2094706345776
+  yaw: -14.796875
+  pitch: 13.800003051757812
 last-account-name: EntityZ096x
 lastlocation:
   world: 7b9c097a-ad9d-4d26-a7b2-881d0b9555ed
   world-name: KitPvP
-  x: -12.21046043451602
-  y: 72.0
-  z: 12.27806441974524
-  yaw: -135.14996337890625
-  pitch: 8.24998950958252
+  x: 25.746039143035922
+  y: 65.0
+  z: -94.2094706345776
+  yaw: -14.796875
+  pitch: 13.800003051757812
 homes:
   base:
     world: ae3fd088-f335-4304-928c-e6a701fdd5bc

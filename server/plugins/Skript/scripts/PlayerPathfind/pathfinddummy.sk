@@ -1,0 +1,10 @@
+command /pathfinddummy:
+    trigger:
+        set {_loc} to player's location
+        add 0.8 to y coordinate of {_loc}
+        pathfind {dummy::%player%} to {_loc} like a player
+
+command /pathfind:
+    trigger:
+        set {_loc} to player's targeted block's location
+        pathfind player to {_loc} like a player

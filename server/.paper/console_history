@@ -1210,3 +1210,29 @@
 1795767656018:sk reload CustomEffects.sk
 1795767944586:sk reload /PvP/dummy/AI/movement.sk
 1795767951192:sk reload /PvP/dummy/AI/
+1795785084859:sk reload /PvP/dummy/
+1795785725102:sk reload /PvP/dummy/AI
+1795785727577:sk reload /PvP/dummy/AI/
+1795785971838:sk info
+1795786224942:sk reload /PvP/dummy/AI/
+1795794660173:sk info
+1795795332524:sk reload /PlayerPathfind/
+1795955313706:plugins
+1795955419026:sk reload /PlayerPathfind/
+1795956130073:sk disable /PlayerPathfind/
+1795956156287:stop
+1795957274020:sk enable all
+1795957307221:sk reload /Pathfind/
+1795957312054:sk reload /PlayerPathfind/
+1795957380993:sk reload scripts
+1795957431743:sk reload /PlayerPathfind/
+1795957643385:sk reload CustomEffects.sk
+1795957868724:sk reload /PlayerPathfind/
+1795965206362:sk reload /PvP/dummy/AI/
+1795965534704:sk reload /PvP/dummy/
+1795965538136:sk reload /PvP/dummy/AI/
+1795965869079:sk reload /PlayerPathfind/
+1795966013170:sk reload /PvP/dummy/AI/
+1795966169438:sk reload /PlayerPathfind/
+1795967136531:sk reload /PvP/dummy/AI/
+1795967401547:sk reload /PlayerPathfind/

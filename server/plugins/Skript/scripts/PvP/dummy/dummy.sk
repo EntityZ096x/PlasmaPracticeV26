@@ -11,7 +11,7 @@ command /dummytarget <player>:
         set {dummy::%player%::target} to arg-1
 
 on tab complete of "/dummy":
-    set tab completions for position 1 to "agro.default", "blocking", "idle", "agro.mace"
+    set tab completions for position 1 to "agro.default", "blocking", "idle", "follow"
 
 command /dummy [<text>]:
     trigger:
@@ -115,10 +115,3 @@ on stop:
             delete {dummy::%loop-player%::AI}
             delete {dummy::%loop-player%::AIsecondary}
 
-on damage:
-    victim is a npc
-    set {_npc} to victim
-
-    if {dummy::%attacker%} is not {_npc}:
-        send action bar "<#ff0000>This isn't your dummy mafaka." to attacker
-        cancel event

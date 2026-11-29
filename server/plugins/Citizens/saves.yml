@@ -1,5 +1,5 @@
 # Citizens NPC Storage
-last-created-npc-id: 213
+last-created-npc-id: 229
 npc:
   '0':
     metadata:
@@ -162,7 +162,7 @@ npc:
         world: KitPvP
         worldid: 7b9c097a-ad9d-4d26-a7b2-881d0b9555ed
         x: -88.5
-        y: 150.3
+        y: 149.7
         z: 90.939
         bodyYaw: 0.0
         pitch: 0.0
@@ -227,3 +227,56 @@ npc:
       speedmodifier: 1.0
       avoidwater: false
     uuid: bb4d7284-7c1c-4e22-8df0-df6f4e75a3c4
+  '229':
+    metadata:
+      protected: false
+    traits:
+      scoreboardtrait:
+        tags:
+        - CITIZENS_NPC
+      equipment:
+        chestplate:
+          amount: 1
+          meta: rO0ABXNyABpvcmcuYnVra2l0LnV0aWwuaW8uV3JhcHBlcvJQR+zxEm8FAgABTAADbWFwdAAPTGphdmEvdXRpbC9NYXA7eHBzcgA1Y29tLmdvb2dsZS5jb21tb24uY29sbGVjdC5JbW11dGFibGVNYXAkU2VyaWFsaXplZEZvcm0AAAAAAAAAAAIAAkwABGtleXN0ABJMamF2YS9sYW5nL09iamVjdDtMAAZ2YWx1ZXNxAH4ABHhwdXIAE1tMamF2YS5sYW5nLk9iamVjdDuQzlifEHMpbAIAAHhwAAAAA3QAAj09dAAJbWV0YS10eXBldAAIZW5jaGFudHN1cQB+AAYAAAADdAAISXRlbU1ldGF0AApVTlNQRUNJRklDc3EAfgADdXEAfgAGAAAAAnQAEW1pbmVjcmFmdDptZW5kaW5ndAAUbWluZWNyYWZ0OnVuYnJlYWtpbmd1cQB+AAYAAAACc3IAEWphdmEubGFuZy5JbnRlZ2VyEuKgpPeBhzgCAAFJAAV2YWx1ZXhyABBqYXZhLmxhbmcuTnVtYmVyhqyVHQuU4IsCAAB4cAAAAAFzcQB+ABMAAAAD
+          type: elytra
+        helmet:
+          amount: 1
+          meta: rO0ABXNyABpvcmcuYnVra2l0LnV0aWwuaW8uV3JhcHBlcvJQR+zxEm8FAgABTAADbWFwdAAPTGphdmEvdXRpbC9NYXA7eHBzcgA1Y29tLmdvb2dsZS5jb21tb24uY29sbGVjdC5JbW11dGFibGVNYXAkU2VyaWFsaXplZEZvcm0AAAAAAAAAAAIAAkwABGtleXN0ABJMamF2YS9sYW5nL09iamVjdDtMAAZ2YWx1ZXNxAH4ABHhwdXIAE1tMamF2YS5sYW5nLk9iamVjdDuQzlifEHMpbAIAAHhwAAAABHQAAj09dAAJbWV0YS10eXBldAAIZW5jaGFudHN0AAZEYW1hZ2V1cQB+AAYAAAAEdAAISXRlbU1ldGF0AAVBUk1PUnNxAH4AA3VxAH4ABgAAAAJ0ABRtaW5lY3JhZnQ6cHJvdGVjdGlvbnQAFG1pbmVjcmFmdDp1bmJyZWFraW5ndXEAfgAGAAAAAnNyABFqYXZhLmxhbmcuSW50ZWdlchLioKT3gYc4AgABSQAFdmFsdWV4cgAQamF2YS5sYW5nLk51bWJlcoaslR0LlOCLAgAAeHAAAAAEc3EAfgAUAAAA/3NxAH4AFAAAAAg=
+          durability: 8
+          type: netherite_helmet
+        boots:
+          amount: 1
+          meta: rO0ABXNyABpvcmcuYnVra2l0LnV0aWwuaW8uV3JhcHBlcvJQR+zxEm8FAgABTAADbWFwdAAPTGphdmEvdXRpbC9NYXA7eHBzcgA1Y29tLmdvb2dsZS5jb21tb24uY29sbGVjdC5JbW11dGFibGVNYXAkU2VyaWFsaXplZEZvcm0AAAAAAAAAAAIAAkwABGtleXN0ABJMamF2YS9sYW5nL09iamVjdDtMAAZ2YWx1ZXNxAH4ABHhwdXIAE1tMamF2YS5sYW5nLk9iamVjdDuQzlifEHMpbAIAAHhwAAAABHQAAj09dAAJbWV0YS10eXBldAAIZW5jaGFudHN0AAZEYW1hZ2V1cQB+AAYAAAAEdAAISXRlbU1ldGF0AAVBUk1PUnNxAH4AA3VxAH4ABgAAAAJ0ABRtaW5lY3JhZnQ6cHJvdGVjdGlvbnQAFG1pbmVjcmFmdDp1bmJyZWFraW5ndXEAfgAGAAAAAnNyABFqYXZhLmxhbmcuSW50ZWdlchLioKT3gYc4AgABSQAFdmFsdWV4cgAQamF2YS5sYW5nLk51bWJlcoaslR0LlOCLAgAAeHAAAAAEc3EAfgAUAAAA/3NxAH4AFAAAAAU=
+          durability: 5
+          type: netherite_boots
+        off_hand:
+          amount: 1
+          type: totem_of_undying
+        leggings:
+          amount: 1
+          meta: rO0ABXNyABpvcmcuYnVra2l0LnV0aWwuaW8uV3JhcHBlcvJQR+zxEm8FAgABTAADbWFwdAAPTGphdmEvdXRpbC9NYXA7eHBzcgA1Y29tLmdvb2dsZS5jb21tb24uY29sbGVjdC5JbW11dGFibGVNYXAkU2VyaWFsaXplZEZvcm0AAAAAAAAAAAIAAkwABGtleXN0ABJMamF2YS9sYW5nL09iamVjdDtMAAZ2YWx1ZXNxAH4ABHhwdXIAE1tMamF2YS5sYW5nLk9iamVjdDuQzlifEHMpbAIAAHhwAAAABHQAAj09dAAJbWV0YS10eXBldAAIZW5jaGFudHN0AAZEYW1hZ2V1cQB+AAYAAAAEdAAISXRlbU1ldGF0AAVBUk1PUnNxAH4AA3VxAH4ABgAAAAJ0ABRtaW5lY3JhZnQ6cHJvdGVjdGlvbnQAFG1pbmVjcmFmdDp1bmJyZWFraW5ndXEAfgAGAAAAAnNyABFqYXZhLmxhbmcuSW50ZWdlchLioKT3gYc4AgABSQAFdmFsdWV4cgAQamF2YS5sYW5nLk51bWJlcoaslR0LlOCLAgAAeHAAAAAEc3EAfgAUAAAA/3NxAH4AFAAAAAg=
+          durability: 8
+          type: netherite_leggings
+        hand:
+          amount: 1
+          type: ender_pearl
+      location:
+        world: KitPvP
+        worldid: 7b9c097a-ad9d-4d26-a7b2-881d0b9555ed
+        x: -39.8534
+        y: 65.0
+        z: -58.6331
+        bodyYaw: 126.38599
+        pitch: 0.0
+        yaw: 126.386
+      type: PLAYER
+      inventory:
+      - amount: 1
+        type: ender_pearl
+    traitnames: scoreboardtrait,spawned,hologramtrait,skintrait,leashedtrait,equipment,location,type,inventory,chunktickettrait
+    name: EntityZ096x's Dummy
+    navigator:
+      usedefaultstuckaction: false
+      speedmodifier: 1.0
+      avoidwater: false
+    uuid: d6db7b5c-86d6-48c6-aaea-fc4b6859368a

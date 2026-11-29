@@ -1,0 +1,4 @@
+#function PlayerPathfind.CalculateOptimalRoute(ent: living entity, loc: location):
+#    if {_ent} has direct line of sight to {_loc}:
+        
+        
