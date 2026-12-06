@@ -9,8 +9,9 @@
 # |                                                                                              | #
 # |                      A practical, secure and friendly authentication plugin                  | #
 # |                                                                                              | #
-# |                                © 2025 - Powered by nickuc.com                                | #
+# |                                © 2026 - Powered by nickuc.com                                | #
 # |                                                                                              | #
+# |              List of translation authors: https://crowdin.com/project/nlogin/members         | #
 # |                                                                                              | #
 # |  New options are not automatically added in this file. Default values are used               | #
 # |  if an option is not found.                                                                  | #
@@ -18,11 +19,12 @@
 ####################################################################################################
 
 pending:
-  login: '&eUse the command &7/login <password>&e.'
-  register: '&eUse the command &7/register <password> <password>&e.'
+  login: '&#ff0000Use the command &7/login <password>&#ff0000.'
+  register: '&#ff0000Use the command &7/register <password> <password>&#ff0000.'
   action-bar:
-    singular: '&cYou have {0} second to {login///register}.'
-    plural: '&cYou have {0} seconds to {login///register}.'
+    singular: '&#ff0000You have {0}s to {login///register}.'
+    plural: '&#ff0000You have {0}s to {login///register}.'
+
 success:
   login: '&aYou have successfully logged.'
   register: '&aYou have successfully registered.'
@@ -30,110 +32,149 @@ success:
   premium: '&aYou are automatically logged in as you are using an unique account.'
   bedrock: '&aYou are automatically logged in, as you are accessing from a Bedrock account.'
   change-password: '&aYour password has been successfully changed.'
-  reload: '&eThe plugin has been successfully reloaded.'
+  reload: '&aThe plugin has been successfully reloaded.'
   kick:
     unregister: '&aYou have been successfully unregistered.'
     marked-offline: '&7Your account has been marked as &6offline&7, please rejoin.'
     challenge-premium: '&7To confirm that you are using a &apremium account&7, please log in again.'
+
 error:
-  not-registered: '&cThis nickname has not yet been registered.'
-  offline: '&cThe desired player is offline.'
-  address-limit: '&cYou have exhausted the account limits per IP.'
-  database: '&cSorry, this database operation could not be completed. Check the console for more details.'
+  not-registered: '&#ff0000This nickname has not yet been registered.'
+  offline: '&#ff0000The desired player is offline.'
+  address-limit: '&#ff0000You have exhausted the account limits per IP.'
+  database: '&#ff0000Sorry, this database operation could not be completed. Check the console for more details.'
   command:
-    usage: '&cYou must use {0}.'
-    no-permission: '&cYou do not have permission to run this command.'
-    player-required: '&cThis command has been disabled via console.'
-    console-required: '&cThis command can only be used via the console.'
+    usage: '&#ff0000You must use {0}.'
+    no-permission: '&#ff0000You do not have permission to run this command.'
+    player-required: '&#ff0000This command has been disabled via console.'
+    console-required: '&#ff0000This command can only be used via the console.'
+    account-collision:
+    - '&fMore than one account has the nickname &a{0}&f:'
+    - '&8⋆ &7{1} {2}'
+    - ''
+    - '&#ff0000‼ &#ff0000Run the command again, making sure to use the nickname that corresponds to the desired account type.'
     arguments:
       password: password
       current-password: current password
       new-password: new password
   already:
-    login: '&cYou are already logged in.'
-    login-other: '&cThis player is already logged in.'
-    registered: '&cThis nickname has already been registered.'
-    premium: '&cYour account is already marked as premium.'
+    login: '&#ff0000You are already logged in.'
+    login-other: '&#ff0000This player is already logged in.'
+    registered: '&#ff0000This nickname has already been registered.'
+    premium: '&#ff0000Your account is already marked as premium.'
   password:
-    same-as-current: '&cThe password entered is the same as the current.'
-    too-large: '&cThe password entered is too large.'
-    too-small: '&cThe password entered is too small.'
-    not-secure: '&cThe password provided does not meet the security requirements. Please include a number, upper and lower case letters and a special symbol.'
-    do-not-match: '&cPasswords are not the same.'
-    require-confirmation: '&cYou must confirm your password.'
-    incorrect: '&cIncorrect password. Please, try again.'
+    same-as-current: '&#ff0000The password entered is the same as the current.'
+    too-large: '&#ff0000The password entered is too large.'
+    too-small: '&#ff0000The password entered is too small.'
+    not-secure: '&#ff0000The password provided does not meet the security requirements. Please include a number, upper and lower case letters and a special symbol.'
+    do-not-match: '&#ff0000Passwords are not the same.'
+    require-confirmation: '&#ff0000You must confirm your password.'
+    incorrect: '&#ff0000Incorrect password. Please, try again.'
   kick:
-    incorrect-password: '&cYou entered the incorrect password.'
+    incorrect-password: '&#ff0000You entered the incorrect password.'
     wait-server-start: |-
-      &cThe server has not yet started completely.
-      &cWait a while to connect.
+      &#ff0000The server has not yet started completely.
+      &#ff0000Wait a while to connect.
     account-blocked: |-
-      &cYour address has been blocked by suspected invasion.&r
-      &r&cRemaining banishment time: {0}
-    invalid-nickname: '&cYour nickname is invalid, remove spaces, symbols, and invalid characters from your name.'
-    bedrock-nickname: '&cThe chosen nickname &f("{0}") &cis restricted to Bedrock players.'
-    transferred-nickname: |-
-      &cThe chosen name &f("{0}") &cwas reserved and transferred to an account using the same UUID.
+      &#ff0000Your address has been blocked by suspected invasion.&r
+      &r&#ff0000Remaining banishment time: {0}
+    account-unregistered: |-
+      &#ff0000This server does not accept new account registrations.
+      
+      &#ff0000For more information, please contact the server staff.
+    invalid-nickname: '&#ff0000Your nickname is invalid, remove spaces, symbols, and invalid characters from your name.'
+    bedrock-nickname: '&#ff0000The chosen nickname &f("{0}") &#ff0000is restricted to Bedrock players.'
+    bedrock-unlinked: |-
+      &#ff0000The chosen nickname &f("{0}") &#ff0000is restricted to a premium Java player.
 
-      &eTo enter, please use another nickname.
-    already-online: '&cThis player is already online.'
+      &#ff0000To access this account, link the Java account with your Bedrock account using the &f/linkaccount &#ff0000command.
+    transferred-nickname: |-
+      &#ff0000The chosen name &f("{0}") &#ff0000was reserved and transferred to an account using the same UUID.
+
+      &#ff0000To enter, please use another nickname.
+    already-online: '&#ff0000This player is already online.'
     unknown-hostname: |-
       &4[nLogin] The hostname being used &f({0}) &4was not defined in the configuration.
       &r
-      &r&cIf this is a valid IP, please add it to the most appropriate category in the config section &f"premium.username-appender"&c.
+      &r&#ff0000If this is a valid IP, please add it to the most appropriate category in the config section &f"premium.username-appender"&#ff0000.
       &r
-      &r&eFor more information, check out the username appender tutorial:
+      &r&#ff0000For more information, check out the username appender tutorial:
       &r&bhttps://docs.nickuc.com/nlogin/username-appender
-    premium-not-logged: '&cYou are not logged into your account. Try to restart your Minecraft client.'
-    premium-challenge: '&cYou failed the premium challenge. Please rejoin the server.'
+    premium-not-logged: |-
+      &7The username &6{0} &7is associated with a verified &apremium account&7, but your session has &#ff0000expired&7.
+
+      &#ff0000If you are the owner of this account, restart Minecraft and log in again.
+    premium-challenge: |-
+      &#ff0000During your last login attempt, we were unable to authenticate your account.
+
+      &fIf you're using a &apremium &faccount, restart your Minecraft and log in again.
+
+      &fIf your account is &#ff0000offline&f, please log in again to complete the verification.
     timeout:
-      login: '&cYou took too long to login.'
-      register: '&cYou took too long to register.'
+      login: '&#ff0000You took too long to login.'
+      register: '&#ff0000You took too long to register.'
+
 notification:
   all-viewed: '&aAll notifications have been viewed.'
   premium-question:
   - ''
-  - ' &eAre you using a premium account?'
-  - ' &7(after accepting, you will need to re-join.)'
+  - ' &6Are you using a premium account?'
   - ''
-  select-language:
+  - ' &#ff0000‼ &#ff0000After accepting, you will need to re-join.'
   - ''
-  - ' &7We have detected that you are using the language &f{0}&7.'
+  premium-transfer-question:
   - ''
-  - ' &eDo you want to change the nLogin language?'
+  - ' &#ff0000An offline account is already registered with the nickname &f@player&#ff0000.'
+  - ''
+  - ' &6Would you like to transfer the data from this account or create a new account?'
+  - ''
+  - ' &#ff0000‼ &#ff0000You will need to authenticate to confirm account ownership.'
+  - ''
+  premium-transfer-confirmation:
+  - ''
+  - ' &6Would you like to confirm the transfer of data from &f@player &6to your premium account?'
+  - ''
+  - ' &#ff0000‼ &#ff0000Upon confirming the transfer, you will be disconnected from the server.'
   - ''
   password-update:
   - ''
-  - ' &eYour password needs to be reset.'
+  - ' &#ff0000Your password needs to be reset.'
   - ''
   - ' &7Please change your password with the command below:'
   - ' &f/changepass <current password> <new password>'
   - ''
   button:
     confirm-read:
-      text: '&a[Confirm read]'
+      text: '&a[✔ Confirm read]'
       hover: null
     yes-btn:
-      text: '&a[Yes]'
+      text: '&a[✔ Yes]'
       hover: null
     no-btn:
-      text: '&c[No]'
+      text: '&#ff0000[✖ No]'
       hover: null
+    new-account:
+      text: '&a[New Account]'
+      hover: null
+    transfer-data:
+      text: '&9[Transfer Data]'
+      hover: null
+
 2fa:
-  not-registered: '&cYou do not have a {0} account.'
-  already-registered: '&cYou have already registered your {0}.'
-  register-limit: '&cYou have exhausted the limits of accounts with the same {0}.'
-  unregistered: '&eYour {0} was successfully unregistered.'
-  incorrect-code: '&cIncorrect code. Please try again.'
-  rate-limit: '&cLimit exceeded. Please wait {0} minutes to try again.'
+  not-registered: '&#ff0000You do not have a {0} account.'
+  already-registered: '&#ff0000You have already registered your {0}.'
+  register-limit: '&#ff0000You have exhausted the limits of accounts with the same {0}.'
+  unregistered: '&#ff0000Your {0} was successfully unregistered.'
+  incorrect-code: '&#ff0000Incorrect code. Please try again.'
+  rate-limit: '&#ff0000Limit exceeded. Please wait {0} minutes to try again.'
   confirmed-account: '&aYour {0} account has been successfully registered.'
   confirmation-message-sent: |-
     &7A confirmation code was sent to your &6{0}&7.
     &8(&f{1}&8).
-  command-delay: '&cWait a while before executing this command again.'
+  command-delay: '&#ff0000Wait a while before executing this command again.'
   help-command:
   - ''
-  - ' &fStatus: [&a{2} registered//&c{2} not registered]&f.'
+  - ' &fStatus: [&a{2} registered//&#ff0000{2} not registered]&f.'
   - ''
   - ' [&8⋆ &7/{0} add: &fRegister your {1}.]'
   - ' [&8⋆ &7/{0} remove: &fRemove your {1}.]'
@@ -142,14 +183,14 @@ notification:
   - ''
   recover-command:
   - ''
-  - ' &eChoose a recovery method:'
+  - ' &#ff0000Choose a recovery method:'
   - ' [&8⋆ &7{0}: &f/{1} recover]'
   - ''
   switch:
     enabled: '&aThe two-factor feature has been activated.'
-    disabled: '&cThe two-factor feature has been deactivated.'
+    disabled: '&#ff0000The two-factor feature has been deactivated.'
   recover:
-    not-equal: '&cThe {0} provided is not the same as the registered one.'
+    not-equal: '&#ff0000The {0} provided is not the same as the registered one.'
     message-sent: '&aA recovery message was sent to your associated account.'
     change-password: '&aYour password was automatically changed to &f''{0}''&a.'
   discord:
@@ -167,7 +208,7 @@ notification:
     warn-message:
     - ''
     - ' &7Perform the command &f/discord add &7to register'
-    - ' &7your &cdiscord&7. By doing so, you'
+    - ' &7your &9Discord&7. By doing so, you'
     - ' &7decrease the chance of being hacked.'
     - ''
     discord-required:
@@ -236,9 +277,9 @@ notification:
         image: https://www.nickuc.com/static/assets/img/2fa-lock-default.png
         color: '#808080'
   email:
-    invalid-email: '&cThe entered email is invalid.'
-    not-allowed: '&cThe domain of the chosen email is not allowed.'
-    server-email: '&cYou cannot use the server''s email.'
+    invalid-email: '&#ff0000The entered email is invalid.'
+    not-allowed: '&#ff0000The domain of the chosen email is not allowed.'
+    server-email: '&#ff0000You cannot use the server''s email.'
     warn-message:
     - ''
     - ' &7Perform the command &f/email associate &7to register'
@@ -257,9 +298,9 @@ notification:
     - ' &7You need to confirm your account login.'
     - ' &7A security message has been sent to your registered email.'
     - ''
-    - ' &aUse the command §f/email <code> §ato complete the authentication.'
+    - ' &aUse the command &f/email <code> &ato complete the authentication.'
     - ''
-    stmp:
+    smtp:
       configure:
         subject: Confirmation of the account @player
         content:
@@ -314,6 +355,7 @@ notification:
         - <p>
         - ' Your password has been changed to: {0}'
         - </p>
+
 bedrock:
   forms:
     login:
@@ -334,95 +376,126 @@ bedrock:
       - '[Password//Enter your password]'
       - '[Confirmation//Confirm your password]'
       - ''
+
+dialogs:
+  login:
+    title: '&#ffdb60Enter your Password'
+    body:
+    - '&6Welcome, &f@player&6!'
+    - ''
+    - '&#ffdb60Please enter your password to log in to the server.'
+    - ''
+    inputs:
+      password: Password
+    buttons:
+      login: Log In
+      recover: Forgot Password
+      cancel: Logout
+  register:
+    title: '&#ffdb60Creating a Password'
+    body:
+    - '&6Welcome, &f@player&6!'
+    - ''
+    - '&#ffdb60You must &bcreate a password &#ffdb60to log in to the server.'
+    - ''
+    - '&#ffdb60Please fill in the fields below to continue.'
+    - ''
+    inputs:
+      password1: Password
+      password2: Confirmation
+    buttons:
+      register: Create Account
+      cancel: Logout
+
 title:
   before-login:
-    title: '&c&o&lPlasmaNetwork'
-    subtitle: '&7Use: /login <your password>'
+    title: '&#941800&l&oP&#a91300&l&ol&#be0e00&l&oa&#d40900&l&os&#e90400&l&om&#ff0000&l&oa &#a3a3a3&l&oN&#989898&l&oe&#8e8e8e&l&ot&#848484&l&ow&#7a7a7a&l&oo&#707070&l&or&#666666&l&ok'
+    subtitle: '&r&7/login &#ff0000<password>'
     delays:
-      fadeIn: 2
+      fadeIn: 6
       stay: 9999
       fadeOut: 6
   before-register:
-    title: '&c&o&lPlasmaNetwork'
-    subtitle: '&7Use: /register <your password> <your password>'
+    title: '&#941800&l&oP&#a91300&l&ol&#be0e00&l&oa&#d40900&l&os&#e90400&l&om&#ff0000&l&oa &#a3a3a3&l&oN&#989898&l&oe&#8e8e8e&l&ot&#848484&l&ow&#7a7a7a&l&oo&#707070&l&or&#666666&l&ok'
+    subtitle: '&r&7/login &#ff0000<password> <confirm>'
     delays:
-      fadeIn: 2
+      fadeIn: 6
       stay: 9999
       fadeOut: 6
   after-login:
     title: ''
-    subtitle: '&aYou have successfully logged!'
+    subtitle: '&aYou have successfully logged in!'
     delays:
-      fadeIn: 2
+      fadeIn: 6
       stay: 60
       fadeOut: 6
   after-register:
     title: ''
     subtitle: '&aYou have successfully registered!'
     delays:
-      fadeIn: 2
+      fadeIn: 6
       stay: 60
       fadeOut: 6
   incorrect-password:
     title: ''
-    subtitle: '&cIncorrect password!'
+    subtitle: '&#ff0000Incorrect password!'
     delays:
-      fadeIn: 2
+      fadeIn: 6
       stay: 60
       fadeOut: 6
   already-login:
     title: ''
-    subtitle: '&cYou are already logged in!'
+    subtitle: '&#ff0000You are already logged in!'
     delays:
-      fadeIn: 2
+      fadeIn: 6
       stay: 60
       fadeOut: 6
   already-registered:
     title: ''
-    subtitle: '&cYou are already registered!'
+    subtitle: '&#ff0000You are already registered!'
     delays:
-      fadeIn: 2
+      fadeIn: 6
       stay: 60
       fadeOut: 6
   passwords-dont-match:
     title: ''
-    subtitle: '&cPasswords are not the same!'
+    subtitle: '&#ff0000Passwords are not the same!'
     delays:
-      fadeIn: 2
+      fadeIn: 6
       stay: 60
       fadeOut: 6
   session-login:
     title: ''
-    subtitle: '&eYour login session has been continued.'
+    subtitle: '&#ff0000Your login session has been continued.'
     delays:
-      fadeIn: 2
+      fadeIn: 6
       stay: 60
       fadeOut: 6
   premium-login:
     title: ''
-    subtitle: '&eYour account is unique, successfully logged in.'
+    subtitle: '&#ff0000Your account is unique, successfully logged in.'
     delays:
-      fadeIn: 2
+      fadeIn: 6
       stay: 60
       fadeOut: 6
   bedrock-login:
     title: ''
-    subtitle: '&eAccessing via Bedrock, successfully logged in.'
+    subtitle: '&#ff0000Accessing via Bedrock, successfully logged in.'
     delays:
-      fadeIn: 2
+      fadeIn: 6
       stay: 60
       fadeOut: 6
   security-warning:
     title: ''
-    subtitle: '&cA new security alert has been sent in the chat'
+    subtitle: '&#ff0000A new security alert has been sent in the chat'
     delays:
-      fadeIn: 2
+      fadeIn: 6
       stay: 60
       fadeOut: 6
-  answer-required:
+  unconfirmed-message:
     title: ''
-    subtitle: '&ePlease answer the question sent in the chat.'
+    subtitle: '&#ff0000‼ &#ff0000There is an unconfirmed message in the chat'
     delays:
-      fadeIn: 2
-      stay: 9999
+      fadeIn: 6
+      stay: 60
       fadeOut: 6

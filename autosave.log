@@ -123,3 +123,17 @@
 [0;32m[2026-11-29 19:22:27] Backup manager started successfully![0m
 [0;37m[2026-11-29 19:22:27] ========== STARTING BACKUP ==========[0m
 [0;37m[2026-11-29 19:22:27] Changed files detected: 145[0m
+[0;32m[2026-11-29 19:22:36] SUCCESS: Commit created![0m
+[0;37m[2026-11-29 19:22:36] ========== PUSH ATTEMPT 1/5 ==========[0m
+[0;32m[2026-11-29 19:22:51] SUCCESS: Push completed![0m
+[0;37m[2026-11-29 19:22:51] Backup duration: 00h 00m 24s[0m
+[0;37m[2026-11-29 19:22:51] Latest commit: 98204bf[0m
+[0;32m[2026-11-29 19:22:51] NEXT BACKUP: 2026-11-29 20:22:51[0m
+[1;33m[2026-11-29 19:22:51] Waiting for next backup...[0m
+[0;32m[2026-12-06 12:23:09] Backup manager started successfully![0m
+[0;37m[2026-12-06 12:23:09] ========== STARTING BACKUP ==========[0m
+[0;37m[2026-12-06 12:23:09] Changed files detected: 502[0m
+[0;31m[2026-12-06 12:23:25] ERROR: git add failed.[0m
+[0;32m[2026-12-06 12:26:21] Backup manager started successfully![0m
+[0;37m[2026-12-06 12:26:21] ========== STARTING BACKUP ==========[0m
+[0;37m[2026-12-06 12:26:21] Changed files detected: 502[0m

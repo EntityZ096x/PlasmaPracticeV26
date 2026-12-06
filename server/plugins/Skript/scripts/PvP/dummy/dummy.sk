@@ -58,6 +58,7 @@ command /dummy [<text>]:
             {_equipment}.set(EquipmentSlot.OFF_HAND, 1 of totem of undying)
 
             send "&aDummy created"
+            set skin of citizen {_npc} to skin from file "EntityZ124RBot.png"
             set {dummy::%player%} to {_npc}
 
 on resurrect:
@@ -66,7 +67,6 @@ on resurrect:
         wait 1 tick
         if {_dummy} is alive:
             set {_npc} to event-entity
-            set {_equipment} to {_npc}.getOrAddTrait(Equipment.class)
 
             set {_helmet} to 1 of netherite helmet
             set {_chestplate} to 1 of netherite chestplate

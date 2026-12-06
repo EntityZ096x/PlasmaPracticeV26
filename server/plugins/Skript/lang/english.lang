@@ -1,7 +1,7 @@
 # Default English language file
 
 # Which version of Skript this language file was written for
-version: 2.17.1
+version: 2.17.2
 
 # What null (nothing) should show up as in a string/text
 none: <none>

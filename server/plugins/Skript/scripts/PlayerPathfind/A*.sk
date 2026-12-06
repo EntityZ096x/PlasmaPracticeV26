@@ -1,0 +1,309 @@
+options:
+    pathfind-search-limit: 150
+    pathfind-max-nodes-per-tick: 10
+    pathfind-debug: true
+    pathfind-diagonal: false
+    pathfind-ground-preference: 0.5
+    pathfind-crawl-multiplier: 5
+    pathfind-break-block-score: 1
+
+function PlayerPathfind_Astar(npc: living entity, target: location, weight: number):
+    set {_npcID} to uuid of {_npc}
+    set {_start} to location of {_npc}
+
+    set {_sx} to floor(x-coordinate of {_start})
+    set {_sy} to floor(y-coordinate of {_start})
+    set {_sz} to floor(z-coordinate of {_start})
+
+    set {_tx} to floor(x-coordinate of {_target})
+    set {_ty} to floor(y-coordinate of {_target})
+    set {_tz} to floor(z-coordinate of {_target})
+
+    set {_startKey} to "%{_sx}%,%{_sy}%,%{_sz}%"
+    set {_targetKey} to "%{_tx}%,%{_ty}%,%{_tz}%"
+
+    set {_limit} to {@pathfind-search-limit}
+    set {_maxNodesPerTick} to {@pathfind-max-nodes-per-tick}
+    set {_debug} to {@pathfind-debug}
+    set {_diagonal} to {@pathfind-diagonal}
+
+    if {_maxNodesPerTick} < 1:
+        set {_maxNodesPerTick} to 1
+
+    if {_weight} < 1:
+        set {_weight} to 1
+
+    delete {PlayerPathfind::%{_npcID}%::waypoints::*}
+    delete {PlayerPathfind::%{_npcID}%::status}
+    delete {PlayerPathfind::%{_npcID}%::done}
+
+    set {PlayerPathfind::%{_npcID}%::status} to "running"
+    set {PlayerPathfind::%{_npcID}%::done} to false
+
+    if {_debug} is true:
+        send "[PlayerPathFind] A* started for %{_npcID}%." to console
+
+    if {_startKey} is {_targetKey}:
+        set {PlayerPathfind::%{_npcID}%::status} to "already closest"
+        set {PlayerPathfind::%{_npcID}%::done} to true
+        stop
+
+    add {_startKey} to {_open::*}
+    set {_openSet::%{_startKey}%} to true
+
+    set {_g::%{_startKey}%} to 0
+
+    set {_nodeX::%{_startKey}%} to {_sx}
+    set {_nodeY::%{_startKey}%} to {_sy}
+    set {_nodeZ::%{_startKey}%} to {_sz}
+
+    if {_diagonal} is true:
+        set {_h::%{_startKey}%} to sqrt(({_tx} - {_sx}) ^ 2 + ({_ty} - {_sy}) ^ 2 + ({_tz} - {_sz}) ^ 2)
+    else:
+        set {_h::%{_startKey}%} to abs({_tx} - {_sx}) + abs({_ty} - {_sy}) + abs({_tz} - {_sz})
+
+    set {_found} to false
+    set {_iterations} to 0
+    set {_nodesThisTick} to 0
+
+    set {_closestKey} to {_startKey}
+    set {_closestH} to {_h::%{_startKey}%}
+
+    while size of {_open::*} > 0:
+
+        add 1 to {_iterations}
+
+        if {_iterations} > {_limit}:
+            if {_debug} is true:
+                send "[PlayerPathFind] Search limit reached!" to console
+            stop loop
+
+        set {_bestKey} to ""
+        set {_bestF} to 999999999
+
+        loop {_open::*}:
+            set {_currentF} to {_g::%loop-value%} + ({_h::%loop-value%} * {_weight})
+
+            if {_currentF} < {_bestF}:
+                set {_bestF} to {_currentF}
+                set {_bestKey} to loop-value
+
+        if {_bestKey} is "":
+            stop loop
+
+        remove {_bestKey} from {_open::*}
+        delete {_openSet::%{_bestKey}%}
+        set {_closedSet::%{_bestKey}%} to true
+
+        if {_h::%{_bestKey}%} < {_closestH}:
+            set {_closestH} to {_h::%{_bestKey}%}
+            set {_closestKey} to {_bestKey}
+
+        if {_bestKey} is {_targetKey}:
+            set {_found} to true
+            set {_resultStatus} to "reached"
+
+            if {_debug} is true:
+                send "[PlayerPathFind] Target found after %{_iterations}% iterations!" to console
+
+            stop loop
+
+        set {_cx} to {_nodeX::%{_bestKey}%}
+        set {_cy} to {_nodeY::%{_bestKey}%}
+        set {_cz} to {_nodeZ::%{_bestKey}%}
+
+        loop integers between -1 and 1:
+            set {_dx} to loop-value-1
+
+            loop integers between -1 and 1:
+                set {_dy} to loop-value-2
+
+                loop integers between -1 and 1:
+                    set {_dz} to loop-value-3
+
+                    set {_diagonalCount} to 0
+
+                    if {_dx} is not 0:
+                        add 1 to {_diagonalCount}
+                    if {_dy} is not 0:
+                        add 1 to {_diagonalCount}
+                    if {_dz} is not 0:
+                        add 1 to {_diagonalCount}
+
+                    if {_diagonalCount} > 0:
+
+                        set {_validDirection} to true
+
+                        if {_diagonal} is false:
+                            if {_diagonalCount} is not 1:
+                                set {_validDirection} to false
+
+                        if {_validDirection} is true:
+
+                            set {_nx} to {_cx} + {_dx}
+                            set {_ny} to {_cy} + {_dy}
+                            set {_nz} to {_cz} + {_dz}
+
+                            set {_nextKey} to "%{_nx}%,%{_ny}%,%{_nz}%"
+
+                            if {_closedSet::%{_nextKey}%} is not set:
+
+                                set {_next} to location at {_nx}, {_ny}, {_nz} in world of {_start}
+                                set {_above} to location at {_nx}, {_ny} + 1, {_nz} in world of {_start}
+
+                                set {_valid} to true
+                                set {_breakCost} to 0
+
+                                # Check the block at the NPC's feet.
+                                set {_feetBlock} to block at {_next}
+
+                                if {_feetBlock} is not passable:
+                                    set {_feetHardness} to block hardness of type of {_feetBlock}
+
+                                    # Negative hardness means the block cannot be broken.
+                                    if {_feetHardness} < 0:
+                                        set {_valid} to false
+                                    else:
+                                        add ({_feetHardness} * {@pathfind-break-block-score}) to {_breakCost}
+
+                                # Check the block at the NPC's head.
+                                set {_headBlock} to block at {_above}
+
+                                if {_headBlock} is not passable:
+                                    set {_headHardness} to block hardness of type of {_headBlock}
+
+                                    if {_headHardness} < 0:
+                                        set {_valid} to false
+                                    else:
+                                        add ({_headHardness} * {@pathfind-break-block-score}) to {_breakCost}
+
+                                # Prevent diagonal corner clipping.
+                                if {_valid} is true:
+                                    if {_diagonalCount} > 1:
+
+                                        if {_dx} is not 0:
+                                            set {_check} to location at {_cx} + {_dx}, {_cy}, {_cz} in world of {_start}
+                                            if block at {_check} is not passable:
+                                                set {_valid} to false
+
+                                        if {_dy} is not 0:
+                                            set {_check} to location at {_cx}, {_cy} + {_dy}, {_cz} in world of {_start}
+                                            if block at {_check} is not passable:
+                                                set {_valid} to false
+
+                                        if {_dz} is not 0:
+                                            set {_check} to location at {_cx}, {_cy}, {_cz} + {_dz} in world of {_start}
+                                            if block at {_check} is not passable:
+                                                set {_valid} to false
+
+                                if {_valid} is true:
+
+                                    set {_moveCost} to 1
+
+                                    if {_diagonalCount} is 2:
+                                        set {_moveCost} to 1.414214
+                                    else if {_diagonalCount} is 3:
+                                        set {_moveCost} to 1.732051
+
+                                    # Preserve the existing crawling penalty.
+                                    if block at {_above} is not passable:
+                                        set {_moveCost} to {_moveCost} * {@pathfind-crawl-multiplier}
+
+                                    # Add the hardness-based block breaking cost.
+                                    add {_breakCost} to {_moveCost}
+
+                                    set {_groundLocation} to location at {_nx}, {_ny} - 1, {_nz} in world of {_start}
+
+                                    if block at {_groundLocation} is passable:
+                                        add {@pathfind-ground-preference} to {_moveCost}
+
+                                    set {_tentativeG} to {_g::%{_bestKey}%} + {_moveCost}
+
+                                    set {_update} to false
+
+                                    if {_g::%{_nextKey}%} is not set:
+                                        set {_update} to true
+                                    else if {_tentativeG} < {_g::%{_nextKey}%}:
+                                        set {_update} to true
+
+                                    if {_update} is true:
+
+                                        set {_g::%{_nextKey}%} to {_tentativeG}
+
+                                        set {_nodeX::%{_nextKey}%} to {_nx}
+                                        set {_nodeY::%{_nextKey}%} to {_ny}
+                                        set {_nodeZ::%{_nextKey}%} to {_nz}
+
+                                        if {_diagonal} is true:
+                                            set {_h::%{_nextKey}%} to sqrt(({_tx} - {_nx}) ^ 2 + ({_ty} - {_ny}) ^ 2 + ({_tz} - {_nz}) ^ 2)
+                                        else:
+                                            set {_h::%{_nextKey}%} to abs({_tx} - {_nx}) + abs({_ty} - {_ny}) + abs({_tz} - {_nz})
+
+                                        set {_parent::%{_nextKey}%} to {_bestKey}
+
+                                        if {_openSet::%{_nextKey}%} is not set:
+                                            add {_nextKey} to {_open::*}
+                                            set {_openSet::%{_nextKey}%} to true
+
+        add 1 to {_nodesThisTick}
+
+        if {_nodesThisTick} >= {_maxNodesPerTick}:
+            if size of {_open::*} > 0:
+                wait 1 tick
+            set {_nodesThisTick} to 0
+
+    if {_found} is false:
+        set {_targetKey} to {_closestKey}
+
+        if {_debug} is true:
+            send "[PlayerPathFind] Target unreachable. Using closest reachable block." to console
+
+        if {_targetKey} is {_startKey}:
+            set {PlayerPathfind::%{_npcID}%::status} to "already closest"
+            set {PlayerPathfind::%{_npcID}%::done} to true
+            stop
+
+        if {_iterations} > {_limit}:
+            set {_resultStatus} to "search limit"
+        else:
+            set {_resultStatus} to "closest"
+
+    set {_cursor} to {_targetKey}
+    set {_pathCount} to 0
+
+    while {_cursor} is not {_startKey}:
+
+        set {_px} to {_nodeX::%{_cursor}%}
+        set {_py} to {_nodeY::%{_cursor}%}
+        set {_pz} to {_nodeZ::%{_cursor}%}
+
+        add 1 to {_pathCount}
+
+        set {_reversePath::%{_pathCount}%} to location at {_px} + 0.5, {_py}, {_pz} + 0.5 in world of {_start}
+
+        set {_cursor} to {_parent::%{_cursor}%}
+
+        if {_cursor} is not set:
+            delete {PlayerPathfind::%{_npcID}%::waypoints::*}
+            set {PlayerPathfind::%{_npcID}%::status} to "failed"
+            set {PlayerPathfind::%{_npcID}%::done} to true
+            stop
+
+    set {_index} to 0
+
+    loop {_reversePath::*}:
+        add 1 to {_index}
+
+        set {_correctIndex} to {_pathCount} - {_index} + 1
+        set {_waypoint} to {_reversePath::%{_correctIndex}%}
+
+        set {PlayerPathfind::%{_npcID}%::waypoints::%{_index}%} to {_waypoint}
+
+    if {_resultStatus} is not set:
+        set {_resultStatus} to "failed"
+
+    set {PlayerPathfind::%{_npcID}%::status} to {_resultStatus}
+    set {PlayerPathfind::%{_npcID}%::done} to true
+
+    if {_debug} is true:
+        send "[PlayerPathFind] Finished after %{_iterations}% iterations. Path: %{_pathCount}% waypoints. Status: %{_resultStatus}%" to console

@@ -1,14 +1,94 @@
-function DummyMovement(npc: entity, target: entity, p: player):
-    if {dummy::%{_p}%::AIsecondary} contains "retreat":
+
+function DummyMovement(npc: living entity, target: entity, p: player):
+    set {_npc} to {_npc}
+    set {_npcID} to uuid of {_npc}
+    set {_targetLocation} to location of {_target}
+
+    set {dummy::%{_p}%::taskdone?} to false
+
+    if {dummy::%{_p}%::AIsecondary} is "retreat:regen":
         set {_horizontalDistance} to sqrt((x-coordinate of {_npc} - x-coordinate of {_target}) ^ 2 + (z-coordinate of {_npc} - z-coordinate of {_target}) ^ 2)
+
         if {_horizontalDistance} < 15:
             if {dummy::%{_p}%::pearl} is not set:
                 set pitch of {_npc} to -20
                 set yaw of {_npc} to random number from 0 to 360
-                make {_npc} shoot a ender pearl
+                make {_npc} shoot an ender pearl
                 make {_npc} swing main hand
                 set {dummy::%{_p}%::pearl} to last shot ender pearl
+
         set {dummy::%{_p}%::taskdone?} to true
         stop
-    PlayerPathfind_step({_npc}, {_target}'s location)
+
+    if distance between {_npc} and {_targetLocation} <= 3:
+        set {dummy::%{_p}%::taskdone?} to true
+        stop
+
+    if {_npc} has direct line of sight to {_targetLocation}:
+        delete {dummy::%{_p}%::PlayerPathfind::path::*}
+        delete {dummy::%{_p}%::PlayerPathfind::target}
+
+        PlayerPathfind_step({_npc}, {_targetLocation})
+
+        set {dummy::%{_p}%::taskdone?} to true
+        stop
+
+    set {_recalculate} to false
+
+    if {dummy::%{_p}%::PlayerPathfind::path::1} is not set:
+        set {_recalculate} to true
+
+    else if {dummy::%{_p}%::PlayerPathfind::target} is not set:
+        set {_recalculate} to true
+
+    else if distance between {dummy::%{_p}%::PlayerPathfind::target} and {_targetLocation} > 3:
+        set {_recalculate} to true
+
+    if {_recalculate} is true:
+
+        delete {dummy::%{_p}%::PlayerPathfind::path::*}
+        delete {dummy::%{_p}%::PlayerPathfind::target}
+
+        delete {PlayerPathfind::%{_npcID}%::status}
+        delete {PlayerPathfind::%{_npcID}%::done}
+        delete {PlayerPathfind::%{_npcID}%::waypoints::*}
+
+        PlayerPathfind_Astar({_npc}, {_targetLocation}, 1.5)
+        while {PlayerPathfind::%{_npcID}%::done} is not true:
+            wait 1 tick
+
+        set {_status} to {PlayerPathfind::%{_npcID}%::status}
+
+        if {@pathfind-debug} is true:
+            send "[DummyMovement] A* finished. Status: %{_status}%" to console
+        if {_status} is "already closest":
+            PlayerPathfind_step({_npc}, {_targetLocation})
+            set {dummy::%{_p}%::taskdone?} to true
+            stop
+        if {_status} is "failed":
+            PlayerPathfind_step({_npc}, {_targetLocation})
+            set {dummy::%{_p}%::taskdone?} to true
+            stop
+        loop {PlayerPathfind::%{_npcID}%::waypoints::*}:
+            add loop-value to {dummy::%{_p}%::PlayerPathfind::path::*}
+        set {dummy::%{_p}%::PlayerPathfind::target} to {_targetLocation}
+    set {_path::*} to {dummy::%{_p}%::PlayerPathfind::path::*}
+    if size of {_path::*} is 0:
+        set {dummy::%{_p}%::taskdone?} to true
+        stop
+    delete {_last}
+    loop {_path::*}:
+        if {_npc} has direct line of sight to loop-value:
+            set {_last} to loop-value
+    if {_last} is set:
+        if {@pathfind-debug} is true:
+            loop {_path::*}:
+                draw 1 of dust using dustOption(rgb(255, 0, 0), 1) at loop-value
+
+            draw 1 of dust using dustOption(rgb(255, 255, 0), 1) at {_last}
+        PlayerPathfind_step({_npc}, {_last})
+        wait 2 ticks
+    else:
+        if {@pathfind-debug} is true:
+            send "[DummyMovement] No visible waypoint found!" to console
     set {dummy::%{_p}%::taskdone?} to true

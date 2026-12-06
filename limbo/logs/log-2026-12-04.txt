@@ -1,0 +1,146 @@
+16:42:56.246 INFO  Limbo -- Starting server...
+16:42:57.349 INFO  Limbo -- Server started on localhost/127.0.0.1:65535
+16:44:05.125 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:48440) [V1_21_11]
+16:44:05.136 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:48440) [V1_21_11]
+16:44:10.171 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:57126) [V1_21_11]
+16:44:10.177 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:57126) [V1_21_11]
+16:44:15.189 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:57128) [V1_21_11]
+16:44:15.192 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:57128) [V1_21_11]
+16:44:20.198 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:49400) [V1_21_11]
+16:44:20.204 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:49400) [V1_21_11]
+16:44:25.206 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:49410) [V1_21_11]
+16:44:25.208 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:49410) [V1_21_11]
+16:44:30.214 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:60328) [V1_21_11]
+16:44:30.215 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:60328) [V1_21_11]
+16:44:35.222 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:60334) [V1_21_11]
+16:44:35.224 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:60334) [V1_21_11]
+16:44:40.242 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:55504) [V1_21_11]
+16:44:40.244 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:55504) [V1_21_11]
+16:44:45.247 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:55510) [V1_21_11]
+16:44:45.250 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:55510) [V1_21_11]
+16:44:50.254 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:48476) [V1_21_11]
+16:44:50.258 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:48476) [V1_21_11]
+16:44:55.261 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:48482) [V1_21_11]
+16:44:55.265 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:48482) [V1_21_11]
+16:45:00.269 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:32826) [V1_21_11]
+16:45:00.270 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:32826) [V1_21_11]
+16:45:05.278 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:32828) [V1_21_11]
+16:45:05.279 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:32828) [V1_21_11]
+16:45:10.288 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:46108) [V1_21_11]
+16:45:10.291 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:46108) [V1_21_11]
+16:45:15.295 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:46122) [V1_21_11]
+16:45:15.297 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:46122) [V1_21_11]
+16:45:20.300 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:50510) [V1_21_11]
+16:45:20.303 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:50510) [V1_21_11]
+16:45:25.308 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:50514) [V1_21_11]
+16:45:25.311 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:50514) [V1_21_11]
+16:45:30.313 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:38000) [V1_21_11]
+16:45:30.316 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:38000) [V1_21_11]
+16:45:35.319 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:38002) [V1_21_11]
+16:45:35.321 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:38002) [V1_21_11]
+16:45:40.328 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:32904) [V1_21_11]
+16:45:40.330 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:32904) [V1_21_11]
+16:45:45.338 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:32916) [V1_21_11]
+16:45:45.340 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:32916) [V1_21_11]
+16:45:50.347 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:38968) [V1_21_11]
+16:45:50.349 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:38968) [V1_21_11]
+16:45:55.352 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:38980) [V1_21_11]
+16:45:55.355 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:38980) [V1_21_11]
+16:46:00.372 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:57114) [V1_21_11]
+16:46:00.379 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:57114) [V1_21_11]
+16:46:05.384 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:57126) [V1_21_11]
+16:46:05.388 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:57126) [V1_21_11]
+16:46:10.389 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:58212) [V1_21_11]
+16:46:10.403 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:58212) [V1_21_11]
+16:46:15.398 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:58224) [V1_21_11]
+16:46:15.401 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:58224) [V1_21_11]
+16:46:20.404 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:48276) [V1_21_11]
+16:46:20.405 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:48276) [V1_21_11]
+16:46:25.409 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:48278) [V1_21_11]
+16:46:25.410 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:48278) [V1_21_11]
+16:46:30.418 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:54330) [V1_21_11]
+16:46:30.422 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:54330) [V1_21_11]
+16:46:35.425 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:54342) [V1_21_11]
+16:46:35.429 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:54342) [V1_21_11]
+16:46:40.435 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:56160) [V1_21_11]
+16:46:40.440 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:56160) [V1_21_11]
+16:46:45.445 INFO  Limbo -- Player EntityZ096x connected (/127.0.0.1:56170) [V1_21_11]
+16:46:45.448 INFO  Limbo -- Player EntityZ096x disconnected (/127.0.0.1:56170) [V1_21_11]
+16:46:47.688 INFO  Limbo -- Stopping server...
+16:46:47.690 INFO  Limbo -- Server stopped, Goodbye!
+16:46:56.479 INFO  Limbo -- Starting server...
+16:46:58.159 INFO  Limbo -- Server started on localhost/127.0.0.1:65535
+16:47:00.587 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:59476) [V1_21_11]
+16:48:19.783 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:59476) [V1_21_11]
+16:48:21.252 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:39902) [V1_21_11]
+16:48:38.767 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:39902) [V1_21_11]
+16:49:59.539 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:49638) [V1_21_11]
+16:50:04.209 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:49638) [V1_21_11]
+16:50:39.640 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:38088) [V1_21_11]
+16:52:15.256 INFO  Limbo -- Unknown command. Type "help" to get commands list
+16:52:19.820 INFO  Limbo -- Available commands:
+16:52:19.821 INFO  Limbo -- help - Show this message
+16:52:19.821 INFO  Limbo -- conn - Display connections count
+16:52:19.821 INFO  Limbo -- ver - Display limbo version
+16:52:19.821 INFO  Limbo -- mem - Display memory usage
+16:52:19.822 INFO  Limbo -- stop - Stop the server
+16:52:19.822 INFO  Limbo -- version - Display limbo version
+16:52:26.149 INFO  Limbo -- Stopping server...
+16:52:26.150 INFO  Limbo -- Server stopped, Goodbye!
+16:52:26.152 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:38088) [V1_21_11]
+16:52:28.704 INFO  Limbo -- Starting server...
+16:52:29.767 INFO  Limbo -- Server started on localhost/127.0.0.1:65535
+16:52:32.821 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:38914) [V1_21_11]
+16:53:27.939 INFO  Limbo -- Stopping server...
+16:53:27.946 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:38914) [V1_21_11]
+16:53:27.950 INFO  Limbo -- Server stopped, Goodbye!
+16:53:29.952 INFO  Limbo -- Starting server...
+16:53:31.147 INFO  Limbo -- Server started on localhost/127.0.0.1:65535
+16:53:31.822 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:60866) [V1_21_11]
+16:54:52.826 INFO  Limbo -- Stopping server...
+16:54:52.830 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:60866) [V1_21_11]
+16:54:52.834 INFO  Limbo -- Server stopped, Goodbye!
+16:54:54.725 INFO  Limbo -- Starting server...
+16:54:55.760 INFO  Limbo -- Server started on localhost/127.0.0.1:65535
+16:54:57.147 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:37036) [V1_21_11]
+16:55:01.429 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:37036) [V1_21_11]
+16:55:59.449 INFO  Limbo -- Stopping server...
+16:55:59.457 INFO  Limbo -- Server stopped, Goodbye!
+16:56:01.197 INFO  Limbo -- Starting server...
+16:56:03.044 INFO  Limbo -- Server started on localhost/127.0.0.1:65535
+16:56:06.996 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:40562) [V1_21_11]
+16:56:33.780 INFO  Limbo -- Unknown command. Type "help" to get commands list
+16:56:35.074 INFO  Limbo -- Stopping server...
+16:56:35.076 INFO  Limbo -- Server stopped, Goodbye!
+16:56:37.289 INFO  Limbo -- Starting server...
+16:56:38.689 INFO  Limbo -- Server started on localhost/127.0.0.1:65535
+16:56:39.158 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:33572) [V1_21_11]
+16:56:43.663 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:33572) [V1_21_11]
+16:58:59.217 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:50328) [V1_21_11]
+17:00:04.341 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:50328) [V1_21_11]
+17:00:05.539 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:47720) [V1_21_11]
+17:00:10.337 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:47720) [V1_21_11]
+17:00:27.721 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:39692) [V1_21_11]
+17:00:33.140 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:39692) [V1_21_11]
+17:01:48.199 INFO  Limbo -- Stopping server...
+17:01:48.199 INFO  Limbo -- Server stopped, Goodbye!
+17:01:49.947 INFO  Limbo -- Starting server...
+17:01:50.992 INFO  Limbo -- Server started on localhost/127.0.0.1:65535
+17:01:51.883 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:53542) [V1_21_11]
+17:01:57.745 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:53542) [V1_21_11]
+17:02:25.427 INFO  Limbo -- Stopping server...
+17:02:25.429 INFO  Limbo -- Server stopped, Goodbye!
+17:02:27.551 INFO  Limbo -- Starting server...
+17:02:29.348 INFO  Limbo -- Server started on localhost/127.0.0.1:65535
+17:02:34.638 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:37208) [V1_21_11]
+17:03:12.616 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:37208) [V1_21_11]
+17:03:17.303 INFO  Limbo -- Stopping server...
+17:03:17.312 INFO  Limbo -- Server stopped, Goodbye!
+17:03:19.144 INFO  Limbo -- Starting server...
+17:03:20.919 INFO  Limbo -- Server started on localhost/127.0.0.1:65535
+17:03:24.202 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:44360) [V1_21_11]
+17:04:17.895 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:44360) [V1_21_11]
+17:40:33.215 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:58740) [V1_21_11]
+17:40:34.389 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:58740) [V1_21_11]
+17:40:35.791 INFO  Limbo -- Stopping server...
+17:40:35.792 INFO  Limbo -- Server stopped, Goodbye!

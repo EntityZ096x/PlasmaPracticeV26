@@ -64,7 +64,7 @@ effect calculate and shoot %entity types% from %entity% to %location%:
         make {_npc} shoot {_projectile} at speed {_finalSpeed}
         make {_npc} swing their main hand
 
-effect make %living entity% attack %entity% without wallbanging:
+effect make %living entity% attack %entity% without wallbanging [with miss rate %number%]:
     trigger:
         make expr-1 look at expr-2
         if distance between expr-1 and expr-2 < 3.5:

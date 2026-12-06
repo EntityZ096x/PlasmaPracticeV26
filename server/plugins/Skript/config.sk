@@ -203,6 +203,10 @@ parse links in chat messages: disabled
 # If 'disabled' or 'false', no links will be automatically parsed.
 # When 'strict', everything starting with http(s):// will be parsed as link.
 # When 'lenient', everything that contains a dot will be interpreted as a link.
+# However, it comes at the cost of disabling real-time command validation and argument highlighting for all subsequent arguments (after the text argument).
+# By enabling this configuration option, Skript will accept all characters except whitespace.
+# Minecraft restricts regular text arguments to only contain letters, numbers, '_', '-', '.', and '+' unless surrounded by quotes.
+enable lenient text arguments: false
 # Note that even after changing this option, you must also reload any scripts containing commands for it to take effect.
 # If you want real-time command validation messages, set this option to 'false'.
 #  but it breaks support for real-time command validation messages.
@@ -376,7 +380,7 @@ databases:
 		
 		# ==== Settings that should not be changed ====
 		
-version: 2.17.1
+version: 2.17.2
 # DO NOT CHANGE THIS VALUE MANUALLY!
 # This saves for which version of Skript this configuration was written for.
 # If it does not match the version of the .jar file then the config will be updated automatically.

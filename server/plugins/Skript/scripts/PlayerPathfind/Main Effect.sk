@@ -1,0 +1,152 @@
+
+
+#========================================================
+# PATHFIND EFFECT
+#========================================================
+
+effect pathfind %living entity% to %location% like a player:
+    trigger:
+        set {_npc} to expr-1
+        set {_target} to expr-2
+        set {_npcID} to uuid of {_npc}
+
+        send "&ePathfind started" to console
+
+        if {_npc} has direct line of sight to {_target}:
+            send "[PlayerPathFind] &aDirect line of sight! Skipping Pathfinding." to console
+
+            while distance between {_npc} and {_target} > 2:
+                PlayerPathfind_step({_npc}, {_target})
+                wait 2 ticks
+
+            send "[PlayerPathFind] &aPathfinding complete!" to console
+            stop
+
+        send "[PlayerPathFind] &eNo direct line of sight. Starting waypoint search." to console
+
+        PlayerPathfind_Astar({_npc}, {_target}, 1.5)
+
+        set {_timeforAstar} to 0
+
+        while {PlayerPathfind::%{_npcID}%::done} is not true:
+            wait 1 tick
+            add 1 to {_timeforAstar}
+
+            if {_timeforAstar} >= 200:
+                send "[PlayerPathFind] &cA* timed out! Status: %{PlayerPathfind::%{_npcID}%::status}%" to console
+                stop
+
+        set {_status} to {PlayerPathfind::%{_npcID}%::status}
+        set {_path::*} to {PlayerPathfind::%{_npcID}%::waypoints::*}
+
+        send "[PlayerPathFind] &aA* completed after %{_timeforAstar}% ticks. Status: %{_status}%" to console
+
+        if {_status} is "already closest":
+            send "[PlayerPathFind] &aAlready at closest reachable position!" to console
+            stop
+
+        if {_status} is "failed":
+            send "[PlayerPathFind] &cPath reconstruction failed!" to console
+            stop
+
+        if size of {_path::*} is 0:
+            send "[PlayerPathFind] &cNo valid path found!" to console
+            stop
+
+        send "[PlayerPathFind] &eFollowing %size of {_path::*}% waypoints." to console
+
+        loop {_path::*}:
+            send "[PlayerPathFind] &e%loop-index%: %loop-value%" to console
+
+        #================ FOLLOW PATH =================
+        delete {_lastindex}
+
+        while distance between {_npc} and {_target} > 2:
+
+            if {_npc} has direct line of sight to {_target}:
+                PlayerPathfind_step({_npc}, {_target})
+
+            else:
+                delete {_last}
+
+                loop {_path::*}:
+                    if {_npc} has direct line of sight to loop-value:
+                        set {_last} to loop-value
+                        if {_lastindex} < loop-index:
+                            set {_lastindex} to loop-index
+
+                if {_last} is set:
+
+                    if {@pathfind-debug} is true:
+                        loop {_path::*}:
+                            draw 1 of dust using dustOption(rgb(255, 0, 0), 1) at loop-value
+
+                        draw 1 of dust using dustOption(rgb(255, 255, 0), 1) at {_last}
+                        
+                    PlayerPathfind_step({_npc}, {_last})
+
+                else:
+                    PlayerPathfind_step({_npc}, {_path::%{_lastindex}%})
+                    stop
+
+            wait 2 ticks
+
+        send "[PlayerPathFind] &aPathfinding complete!" to console
+
+
+#========================================================
+# TEST COMMAND
+#========================================================
+
+command /test:
+    trigger:
+        set {_npc} to {dummy::%player%}
+        set {_target} to player's location
+
+        if {_npc} is not set:
+            send "&cNo NPC assigned!"
+            stop
+
+        set {_npcID} to uuid of {_npc}
+
+        send "&ePathfind started" to console
+
+        PlayerPathfind_Astar({_npc}, {_target}, 1.5)
+
+        set {_timeforAstar} to 0
+
+        while {PlayerPathfind::%{_npcID}%::done} is not true:
+            wait 1 tick
+            add 1 to {_timeforAstar}
+
+            if {_timeforAstar} >= 200:
+                send "[PlayerPathFind] &cA* timed out! Status: %{PlayerPathfind::%{_npcID}%::status}%" to console
+                stop
+
+        set {_status} to {PlayerPathfind::%{_npcID}%::status}
+        set {_path::*} to {PlayerPathfind::%{_npcID}%::waypoints::*}
+
+        send "[PlayerPathFind] &aA* completed after %{_timeforAstar}% ticks. Status: %{_status}%" to console
+
+        if {_status} is "already closest":
+            send "[PlayerPathFind] &aAlready at closest reachable position! will try to break blocks." to console
+            loop 100 times:
+                wait 1 tick
+
+            stop
+
+        if {_status} is "failed":
+            send "[PlayerPathFind] &cPath reconstruction failed!" to console
+            stop
+
+        if size of {_path::*} is 0:
+            send "[PlayerPathFind] &cNo valid path found!" to console
+            stop
+
+        send "[PlayerPathFind] &eFollowing %size of {_path::*}% waypoints." to console
+
+        loop {_path::*}:
+            set block at loop-value to red concrete
+            wait 2 ticks
+
+        send "[PlayerPathFind] &aPathfinding complete!" to console

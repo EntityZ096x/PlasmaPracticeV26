@@ -6,11 +6,25 @@ import:
 function DummyAI(p: player):
     while {dummy::%{_p}%::AI} is set:
         wait 1 tick
+
         set {_npc} to {dummy::%{_p}%}
+
+        if {_npc} is not set:
+            stop
         if {_npc}.isSpawned() is false:
             stop
 
-        #================ blocking ================
+        #================ TARGET =================
+
+        set {_target} to {dummy::%{_p}%::target}
+
+        if {_target} is not set:
+            set {_target} to {_p}
+
+        if {_target} is not online:
+            set {_target} to {_p}
+
+        #================ BLOCKING =================
 
         if {dummy::%{_p}%::AI} is "blocking":
             {_npc}.faceLocation(location of {_target})
@@ -24,63 +38,67 @@ function DummyAI(p: player):
         else:
             set npc using held item of {_npc} to false
 
-        #================ follow ================
+        #================ FOLLOW =================
 
         if {dummy::%{_p}%::AI} is "follow":
             {_npc}.faceLocation(location of {_target})
-            if {dummy::%{_p}%} is not set:
-                stop
-            if {_npc}.isSpawned() is false:
-                stop
-            set {_target} to {dummy::%{_p}%::target}
-            if {_target} is not set:
-                set {_target} to {_p}
-            if {_target} is not online:
-                set {_target} to {_p}
             set food level of {_npc} to 10
-            if distance between {_npc} and {_target} > 3:
-                PlayerPathfind_step({_npc}, {_target}'s location)
-            else:
-                if {_npc} is on the ground:
-                    set gliding of {_npc} to false
 
-        #================ agro.default ================
+            DummyMovement({_npc}, {_target}, {_p})
+
+        #================ AGRO.DEFAULT =================
 
         if {dummy::%{_p}%::AI} is "agro.default":
             {_npc}.faceLocation(location of {_target})
-            if {dummy::%{_p}%} is not set:
-                stop
-            if {_npc}.isSpawned() is false:
-                stop
-            set {_target} to {dummy::%{_p}%::target}
-            if {_target} is not set:
-                set {_target} to {_p}
-            if {_target} is not online:
-                set {_target} to {_p}
-            {_npc}.faceLocation(location of {_target})
             set npc using held item of {_npc} to false
 
-            #================ potions ================
+            #================ POTIONS =================
+
             set {dummy::%{_p}%::taskdone?} to false
             DummyRestock({_p}, {_npc})
+
             while {dummy::%{_p}%::taskdone?} is not true:
                 wait 1 tick
-            #================ melee combat ================
+
+                if {dummy::%{_p}%::AI} is not "agro.default":
+                    stop
+
+                if {_npc}.isSpawned() is false:
+                    stop
+
+            #================ MELEE COMBAT =================
+
             set {dummy::%{_p}%::taskdone?} to false
             DummyAttack({_npc}, {_target}, {_p})
+
             while {dummy::%{_p}%::taskdone?} is not true:
                 wait 1 tick
-            #================ movement =================
+
+                if {dummy::%{_p}%::AI} is not "agro.default":
+                    stop
+
+                if {_npc}.isSpawned() is false:
+                    stop
+
+            #================ MOVEMENT =================
+
             set {dummy::%{_p}%::taskdone?} to false
             DummyMovement({_npc}, {_target}, {_p})
+
             while {dummy::%{_p}%::taskdone?} is not true:
                 wait 1 tick
+
+                if {dummy::%{_p}%::AI} is not "agro.default":
+                    stop
+
+                if {_npc}.isSpawned() is false:
+                    stop
 
             if {dummy::%{_p}%::pearl} is dead:
                 delete {dummy::%{_p}%::pearl}
 
 
-
+#================ NPC DEATH =================
 
 on death:
     victim is a player

@@ -109,12 +109,12 @@ player-auto-save:
   rate: -1
 proxies:
   bungee-cord:
-    online-mode: true
+    online-mode: false
   proxy-protocol: false
   velocity:
-    enabled: false
-    online-mode: true
-    secret: ''
+    enabled: true
+    online-mode: false
+    secret: RObDkuOwuQ55
 scoreboards:
   save-empty-scoreboard-teams: true
   track-plugin-scoreboards: false

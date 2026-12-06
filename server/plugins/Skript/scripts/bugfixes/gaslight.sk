@@ -1,0 +1,2 @@
+on tab complete:
+    set completions for position 1 to "a"

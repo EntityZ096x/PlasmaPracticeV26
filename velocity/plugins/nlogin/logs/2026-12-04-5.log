@@ -1,0 +1,32 @@
+[2026/12/04 16:40:53 INFO]:           __             _       
+[2026/12/04 16:40:53 INFO]:   _ __   / /  ___   __ _(_)_ __  
+[2026/12/04 16:40:53 INFO]:  | '_ \ / /  / _ \ / _` | | '_ \ 
+[2026/12/04 16:40:53 INFO]:  | | | / /__| (_) | (_| | | | | |
+[2026/12/04 16:40:53 INFO]:  |_| |_\____/\___/ \__, |_|_| |_|
+[2026/12/04 16:40:53 INFO]:                   |___/            
+[2026/12/04 16:40:53 INFO]:  By: www.nickuc.com - V 2.0.25
+[2026/12/04 16:40:53 INFO]:  
+[2026/12/04 16:40:53 DEBUG]: Loading the messages_en.yml message file...
+[2026/12/04 16:40:53 DEBUG]: Messages were loaded in 101 ms (single file).
+[2026/12/04 16:40:53 DEBUG]: Settings were loaded in 151 ms.
+[2026/12/04 16:40:53 DEBUG]: Loading database...
+[2026/12/04 16:40:53 DEBUG]: Starting logger filter...
+[2026/12/04 16:40:53 INFO]: Loading packetevents-velocity 2.14.0-SNAPSHOT...
+[2026/12/04 16:41:34 INFO]: 
+[2026/12/04 16:41:34 INFO]:  Thank you so much for choosing nLogin! :)
+[2026/12/04 16:41:34 INFO]: 
+[2026/12/04 16:41:34 INFO]:  For your safety, please read the message below:
+[2026/12/04 16:41:34 INFO]:   Never download nLogin from unknown sources.
+[2026/12/04 16:41:34 INFO]:   A modified version may contain malicious software.
+[2026/12/04 16:41:34 INFO]: 
+[2026/12/04 16:41:34 INFO]:  Trusted sources:
+[2026/12/04 16:41:34 INFO]:   Website: nickuc.com
+[2026/12/04 16:41:34 INFO]:   GitHub: github.com/nickuc-com
+[2026/12/04 16:41:34 INFO]:   OpeNLogin installer (from Spigot or GitHub)
+[2026/12/04 16:41:34 INFO]: 
+[2026/12/04 16:41:34 INFO]:  Official support:
+[2026/12/04 16:41:34 INFO]:   Documentation: docs.nickuc.com/nlogin/
+[2026/12/04 16:41:34 INFO]:   Discord: nickuc.com/discord
+[2026/12/04 16:41:34 INFO]:   Email: support@nickuc.com
+[2026/12/04 16:41:34 INFO]: 
+[2026/12/04 16:43:14 INFO]: Successful plugin core shutdown (took 0.00s)

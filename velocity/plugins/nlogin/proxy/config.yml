@@ -9,7 +9,7 @@
 # |                                                                                              | #
 # |                      A practical, secure and friendly authentication plugin                  | #
 # |                                                                                              | #
-# |                                © 2025 - Powered by nickuc.com                                | #
+# |                                © 2026 - Powered by nickuc.com                                | #
 # |                                                                                              | #
 # |                                                                                              | #
 # |  For a better understanding of this file see our documentation:                              | #
@@ -23,11 +23,11 @@
 # Set the version of the file.
 language-version: 2
 
-#     ___            _                  _
-#    / __\ __ _  ___| | _____ _ __   __| |
-#   /__\/// _` |/ __| |/ / _ \ '_ \ / _` |
-#  / \/  \ (_| | (__|   <  __/ | | | (_| |
-#  \_____/\__,_|\___|_|\_\___|_| |_|\__,_|
+#     ___      _        ___               __        __       ___
+#    / __\    /_\      / __\    /\ /\    /__\    /\ \ \     /   \
+#   /__\//   //_\\    / /      / //_/   /_\     /  \/ /    / /\ /
+#  / \/  \  /  _  \  / /___   / __ \   //__    / /\  /    / /_//
+#  \_____/  \_/ \_/  \____/   \/  \/   \__/    \_\ \/    /___,'
 
 # Settings related to the backend servers.
 backend:
@@ -37,21 +37,26 @@ backend:
   # - For more information, go to the tutorial:
   #  ==> https://docs.nickuc.com/nlogin/proxy
   auth-servers:
-    - 'auth'
+    - 'limbo'
 
   # Defines whether the proxy should check if authentication servers are properly configured.
   # - If you are using a server without nLogin (e.g. limbo servers not based on Spigot)
   #   it is recommended to disable this option.
   check-ack-message: false
 
-#     __          _ _               _
-#    /__\ ___  __| (_)_ __ ___  ___| |_
-#   / \/// _ \/ _` | | '__/ _ \/ __| __|
-#  / _  \  __/ (_| | | | |  __/ (__| |_
-#  \/ \_/\___|\__,_|_|_|  \___|\___|\__|
+#     __      __       ___     _____      __      __      ___    _____
+#    /__\    /__\     /   \    \_   \    /__\    /__\    / __\  /__   \
+#   / \//   /_\      / /\ /     / /\/   / \//   /_\     / /       / /\/
+#  / _  \  //__     / /_//   /\/ /_    / _  \  //__    / /___    / /
+#  \/ \_/  \__/    /___,'    \____/    \/ \_/  \__/    \____/    \/
 
 # Server redirection settings.
 redirect:
+  # Defines whether redirection will be done before connecting to the authentication servers.
+  # - For example, when a player who does not need to authenticate enters the proxy server,
+  #   they will automatically connect to a server that respects the options below.
+  use-fast-redirect: true
+
   # Defines whether the redirection of the first server should be overwritten by nLogin.
   # - This option prevents players from bypassing the authentication server
   #   and restores the first server provided by the proxy.
@@ -78,4 +83,4 @@ redirect:
     # Defines which servers the players should be forwarded to.
     # - When entering more than one item, the server will be chosen randomly.
     servers:
-      - "server"
+      - "mainserver"

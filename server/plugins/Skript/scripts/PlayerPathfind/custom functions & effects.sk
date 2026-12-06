@@ -1,0 +1,168 @@
+effect push %living entity% forwardsbutsideways at speed %number% [limited at speed %number%]:
+    trigger:
+        set {_v} to velocity of expr-1
+        set {_t} to sqrt(abs(x-component of {_v}) * abs(x-component of {_v}) + abs(z-component of {_v}) * abs(z-component of {_v}))
+        if expr-3 is set:
+            if {_t} < expr-3:
+                set {_3} to expr-3
+                set {_2} to expr-2
+                set {_push} to min({_2}, {_3} - {_t})
+                push expr-1 forwards at speed {_push}
+        set velocity of expr-1 to vector(x-component of velocity of expr-1, y-component of {_v}, z-component of velocity of expr-1)
+
+function canJump(e: living entity):: boolean:
+    set {_canjump} to true
+    set {_v} to velocity of {_e}
+    if {_e} is not on the ground:
+        set {_canjump} to false
+    if y-component of {_v} > 0.001:
+        set {_canjump} to false
+    if {_e} is in water:
+        set {_canjump} to false
+    if {_e} is in lava:
+        set {_canjump} to false
+        
+    return {_canjump}
+
+options:
+    npc-width: 0.6
+    npc-height: 1.8
+    jump-power: 0.5
+    gravity: 0.08
+    air-drag: 0.98
+    simulation-ticks: 100
+
+function shouldJump(e: living entity):: boolean:
+    set {_shouldjump} to true
+    set {_v} to velocity of {_e}
+    set {_loc} to location of {_e}
+    set {_y} to {@jump-power}
+    set {_x} to x-component of {_v}
+    set {_z} to z-component of {_v}
+    loop 100 times:
+        if {_shouldjump} is false:
+            stop loop
+        set {_moveY} to {_y}
+        add {_x} to x-component of {_loc}
+        add {_moveY} to y-component of {_loc}
+        add {_z} to z-component of {_loc}
+        remove {@gravity} from {_y}
+        set {_collided} to collided({_loc}, {_x}, {_moveY}, {_z})
+        if {_collided} is "headbump":
+            set {_y} to 0
+        if {_collided} is "collided":
+            set {_shouldjump} to false
+            stop loop
+        if {_collided} is "landed":
+            set {_y} to {@jump-power}
+            loop 15 times:
+                set {_moveY} to {_y}
+                add {_x} to x-component of {_loc}
+                add {_moveY} to y-component of {_loc}
+                add {_z} to z-component of {_loc}
+                remove {@gravity} from {_y}
+                set {_collided} to collided({_loc}, {_x}, {_moveY}, {_z})
+                if {_collided} is "headbump":
+                    set {_y} to 0
+                if {_collided} is "collided":
+                    set {_shouldjump} to false
+                    stop loop
+            if {_shouldjump} is not false:
+                return true
+    return {_shouldjump}
+
+function boxCollides(loc: location, inset: number):: boolean:
+    set {_x} to x-coordinate of {_loc}
+    set {_y} to y-coordinate of {_loc}
+    set {_z} to z-coordinate of {_loc}
+    set {_world} to world of {_loc}
+    set {_half} to {@npc-width} / 2 - {_inset}
+    set {_minX} to floor({_x} - {_half} + 0.000001)
+    set {_maxX} to floor({_x} + {_half} - 0.000001)
+    set {_minY} to floor({_y} + {_inset} + 0.000001)
+    set {_maxY} to floor({_y} + {@npc-height} - {_inset} - 0.000001)
+    set {_minZ} to floor({_z} - {_half} + 0.000001)
+    set {_maxZ} to floor({_z} + {_half} - 0.000001)
+    set {_minLoc} to location at {_minX}, {_minY}, {_minZ} of world {_world}
+    set {_maxLoc} to location at {_maxX}, {_maxY}, {_maxZ} of world {_world}
+    loop blocks within {_minLoc} and {_maxLoc}:
+        if loop-block is not passable:
+            return true
+    return false
+
+function collided(loc: location, vx: number, vy: number, vz: number):: text:
+    if boxCollides({_loc}, 0) is false:
+        return "none"
+    set {_red} to boxCollides({_loc}, 0.006)
+    if {_red} is false:
+        if {_vy} > 0.001:
+            return "headbump"
+        if {_vy} < -0.001:
+            return "landed"
+        return "collided"
+    set {_x} to x-coordinate of {_loc}
+    set {_y} to y-coordinate of {_loc}
+    set {_z} to z-coordinate of {_loc}
+    set {_world} to world of {_loc}
+    set {_rewind} to location at {_x}, {_y}, {_z} of world {_world}
+    set {_stepX} to {_vx} / 100
+    set {_stepY} to {_vy} / 100
+    set {_stepZ} to {_vz} / 100
+    loop 100 times:
+        subtract {_stepX} from x-coordinate of {_rewind}
+        subtract {_stepY} from y-coordinate of {_rewind}
+        subtract {_stepZ} from z-coordinate of {_rewind}
+        set {_blue} to boxCollides({_rewind}, 0)
+        set {_red} to boxCollides({_rewind}, 0.006)
+        if {_blue} is false:
+            if {_red} is false:
+                return "collided"
+        if {_blue} is true:
+            if {_red} is false:
+                if {_vy} > 0.001:
+                    return "headbump"
+                if {_vy} < -0.001:
+                    return "landed"
+                return "collided"
+    return "collided"
+
+function HorizontalDistance(l1: location, l2: location):: number:
+    set {_dx} to x-coordinate of {_l1} - x-coordinate of {_l2}
+    set {_dz} to z-coordinate of {_l1} - z-coordinate of {_l2}
+    return sqrt({_dx} * {_dx} + {_dz} * {_dz})
+
+function totalVelocity(e: living entity):: number:
+    set {_v} to velocity of {_e}
+    set {_x} to x-component of {_v}
+    set {_y} to y-component of {_v}
+    set {_z} to z-component of {_v}
+
+    return sqrt({_x} * {_x} + {_y} * {_y} + {_z} * {_z})
+
+function horizontalVelocity(e: living entity):: number:
+    set {_v} to velocity of {_e}
+    set {_x} to x-component of {_v}
+    set {_z} to z-component of {_v}
+    return sqrt({_x} * {_x} + {_z} * {_z})
+
+function EntityIsTouchingBlock(e: living entity, b: itemtype) :: boolean:
+    set {_loc} to location of {_e}
+    loop 0 and 1:
+        set {_check} to {_loc}
+        add vector(0, loop-value, 0) to {_check}
+        loop all blocks in radius 0.4 around {_check}:
+            if type of loop-block is {_b}:
+                return true
+    return false
+
+function PlayerPathfind_ThrowPearl(npc: living entity, loc: location, id: text):
+    if {PlayerPathfind::%{_npc}%::%{_id}%} is not set:
+        if {_npc} doesn't have ender pearl on cooldown:
+            loop all blocks in radius 3 of {_loc}:
+                if loop-block is not passable:
+                    set {_npc}'s tool to an ender pearl
+                    wait 1 tick
+                    calculate and shoot ender pearl from {_npc} to location of loop-block
+                    set {PlayerPathfind::%{_npc}%::%{_id}%} to last shot ender pearl
+                    set item cooldown of ender pearl for {_npc} to 1 seconds
+                    stop loop

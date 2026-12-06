@@ -1,0 +1,42 @@
+[2026/12/04 16:36:29 INFO]:           __             _       
+[2026/12/04 16:36:29 INFO]:   _ __   / /  ___   __ _(_)_ __  
+[2026/12/04 16:36:29 INFO]:  | '_ \ / /  / _ \ / _` | | '_ \ 
+[2026/12/04 16:36:29 INFO]:  | | | / /__| (_) | (_| | | | | |
+[2026/12/04 16:36:29 INFO]:  |_| |_\____/\___/ \__, |_|_| |_|
+[2026/12/04 16:36:29 INFO]:                   |___/            
+[2026/12/04 16:36:29 INFO]:  By: www.nickuc.com - V 2.0.25
+[2026/12/04 16:36:29 INFO]:  
+[2026/12/04 16:36:29 DEBUG]: Loading the messages_en.yml message file...
+[2026/12/04 16:36:29 DEBUG]: Messages were loaded in 149 ms (single file).
+[2026/12/04 16:36:30 DEBUG]: Settings were loaded in 211 ms.
+[2026/12/04 16:36:30 DEBUG]: Loading database...
+[2026/12/04 16:36:30 DEBUG]: Starting logger filter...
+[2026/12/04 16:36:30 INFO]: Loading packetevents-velocity 2.14.0-SNAPSHOT...
+[2026/12/04 16:36:40 DEBUG]: Loading the messages_en.yml message file...
+[2026/12/04 16:37:08 INFO]: 
+[2026/12/04 16:37:08 INFO]:  Thank you so much for choosing nLogin! :)
+[2026/12/04 16:37:08 INFO]: 
+[2026/12/04 16:37:08 INFO]:  For your safety, please read the message below:
+[2026/12/04 16:37:08 INFO]:   Never download nLogin from unknown sources.
+[2026/12/04 16:37:08 INFO]:   A modified version may contain malicious software.
+[2026/12/04 16:37:08 INFO]: 
+[2026/12/04 16:37:08 INFO]:  Trusted sources:
+[2026/12/04 16:37:08 INFO]:   Website: nickuc.com
+[2026/12/04 16:37:08 INFO]:   GitHub: github.com/nickuc-com
+[2026/12/04 16:37:08 INFO]:   OpeNLogin installer (from Spigot or GitHub)
+[2026/12/04 16:37:08 INFO]: 
+[2026/12/04 16:37:08 INFO]:  Official support:
+[2026/12/04 16:37:08 INFO]:   Documentation: docs.nickuc.com/nlogin/
+[2026/12/04 16:37:08 INFO]:   Discord: nickuc.com/discord
+[2026/12/04 16:37:08 INFO]:   Email: support@nickuc.com
+[2026/12/04 16:37:08 INFO]: 
+[2026/12/04 16:38:16 DEBUG]: Loading the messages_en.yml message file...
+[2026/12/04 16:38:16 DEBUG]: Messages were loaded in 22 ms (single file).
+[2026/12/04 16:38:16 DEBUG]: Settings were loaded in 33 ms.
+[2026/12/04 16:38:40 DEBUG]: [SQLite] [UPDATE]: "INSERT INTO `nlogin` (`last_name`, `unique_id`, `mojang_id`, `bedrock_id`, `password`, `last_ip`, `creation_date`, `last_seen`, `email`, `discord`, `settings`) VALUES ('EntityZ096x', 2ee83cb0186f329dbb3e2dd2a293057c, null, null, '$2a$10$MtNMr8POMq8PLeYW.scot.Kt8Z2FT8jbM4gujHTDUxkU8lwHJUhy2', '77.172.157.87', '2026-12-04 16:38:40.791', '2026-12-04 16:38:40.791', null, null, '{"settings":[{"value":true,"key":"force-invalid-session"}],"version":0}')" (applied to all columns)
+[2026/12/04 16:38:40 INFO]: The user EntityZ096x has successfully registered.
+[2026/12/04 16:38:59 DEBUG]: [SQLite] [UPDATE]: "UPDATE `nlogin` SET `last_name` = 'EntityZ096x', `unique_id` = 2ee83cb0186f329dbb3e2dd2a293057c,  `mojang_id` = null,  `bedrock_id` = null,  `password` = '$2a$10$MtNMr8POMq8PLeYW.scot.Kt8Z2FT8jbM4gujHTDUxkU8lwHJUhy2', `last_ip` = '77.172.157.87', `creation_date` = 2026-12-04 16:38:40.791, `last_seen` = 2026-12-04 16:38:59.471, `email` = null, `discord` = null, `settings` = '{"settings":[{"value":true,"key":"force-invalid-session"},{"value":"mainserver","key":"last-server"},{"value":"en","key":"language"}],"version":0}' WHERE `ai` = 1" (applied to [last_seen, settings] columns)
+[2026/12/04 16:39:46 DEBUG]: [SQLite] [UPDATE]: "UPDATE `nlogin` SET `last_name` = 'EntityZ096x', `unique_id` = 2ee83cb0186f329dbb3e2dd2a293057c,  `mojang_id` = null,  `bedrock_id` = null,  `password` = '$2a$10$MtNMr8POMq8PLeYW.scot.Kt8Z2FT8jbM4gujHTDUxkU8lwHJUhy2', `last_ip` = '77.172.157.87', `creation_date` = 2026-12-04 16:38:40.791, `last_seen` = 2026-12-04 16:39:46.05, `email` = null, `discord` = null, `settings` = '{"settings":[{"value":"mainserver","key":"last-server"},{"value":"en","key":"language"}],"version":0}' WHERE `ai` = 1" (applied to [last_ip, last_seen, settings] columns)
+[2026/12/04 16:39:46 INFO]: The user EntityZ096x has successfully logged in. (using password = true, caller = com.nickuc.login.χΣυσφλελΣμεψξ.a(:114))
+[2026/12/04 16:40:18 DEBUG]: [SQLite] [UPDATE]: "UPDATE `nlogin` SET `last_name` = 'EntityZ096x', `unique_id` = 2ee83cb0186f329dbb3e2dd2a293057c,  `mojang_id` = null,  `bedrock_id` = null,  `password` = '$2a$10$MtNMr8POMq8PLeYW.scot.Kt8Z2FT8jbM4gujHTDUxkU8lwHJUhy2', `last_ip` = '77.172.157.87', `creation_date` = 2026-12-04 16:38:40.791, `last_seen` = 2026-12-04 16:40:18.853, `email` = null, `discord` = null, `settings` = '{"settings":[{"value":"mainserver","key":"last-server"},{"value":"en","key":"language"}],"version":0}' WHERE `ai` = 1" (applied to [last_seen, settings] columns)
+[2026/12/04 16:40:29 INFO]: Successful plugin core shutdown (took 0.00s)
