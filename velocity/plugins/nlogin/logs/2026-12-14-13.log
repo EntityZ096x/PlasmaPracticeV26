@@ -1,0 +1,14 @@
+[2026/12/14 14:09:52 INFO]:           __             _       
+[2026/12/14 14:09:52 INFO]:   _ __   / /  ___   __ _(_)_ __  
+[2026/12/14 14:09:52 INFO]:  | '_ \ / /  / _ \ / _` | | '_ \ 
+[2026/12/14 14:09:52 INFO]:  | | | / /__| (_) | (_| | | | | |
+[2026/12/14 14:09:52 INFO]:  |_| |_\____/\___/ \__, |_|_| |_|
+[2026/12/14 14:09:52 INFO]:                   |___/            
+[2026/12/14 14:09:52 INFO]:  By: www.nickuc.com - V 2.0.25
+[2026/12/14 14:09:52 INFO]:  
+[2026/12/14 14:09:53 DEBUG]: Loading the messages_en.yml message file...
+[2026/12/14 14:09:53 DEBUG]: Messages were loaded in 275 ms (single file).
+[2026/12/14 14:09:53 DEBUG]: Settings were loaded in 375 ms.
+[2026/12/14 14:09:53 DEBUG]: Loading database...
+[2026/12/14 14:09:53 DEBUG]: Starting logger filter...
+[2026/12/14 14:09:53 INFO]: Loading packetevents-velocity 2.14.0-SNAPSHOT...

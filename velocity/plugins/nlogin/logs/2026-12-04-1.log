@@ -1,0 +1,36 @@
+[2026/12/04 16:06:17 INFO]:           __             _       
+[2026/12/04 16:06:17 INFO]:   _ __   / /  ___   __ _(_)_ __  
+[2026/12/04 16:06:17 INFO]:  | '_ \ / /  / _ \ / _` | | '_ \ 
+[2026/12/04 16:06:17 INFO]:  | | | / /__| (_) | (_| | | | | |
+[2026/12/04 16:06:17 INFO]:  |_| |_\____/\___/ \__, |_|_| |_|
+[2026/12/04 16:06:17 INFO]:                   |___/            
+[2026/12/04 16:06:17 INFO]:  By: www.nickuc.com - V 2.0.25
+[2026/12/04 16:06:17 INFO]:  
+[2026/12/04 16:06:17 DEBUG]: The config.yml file was created successfully.
+[2026/12/04 16:06:17 DEBUG]: Loading the messages_en.yml message file...
+[2026/12/04 16:06:17 DEBUG]: Messages were loaded in 187 ms (single file).
+[2026/12/04 16:06:17 DEBUG]: The config.yml file was created successfully.
+[2026/12/04 16:06:17 DEBUG]: Settings were loaded in 325 ms.
+[2026/12/04 16:06:17 DEBUG]: Loading database...
+[2026/12/04 16:06:17 INFO]: Generating RSA keypair... (this may take a while)
+[2026/12/04 16:06:21 INFO]: The RSA key pair was successfully generated. Took 3.81s
+[2026/12/04 16:06:21 DEBUG]: Starting logger filter...
+[2026/12/04 16:06:21 INFO]: Loading packetevents-velocity 2.14.0-SNAPSHOT...
+[2026/12/04 16:07:09 INFO]: 
+[2026/12/04 16:07:09 INFO]:  Thank you so much for choosing nLogin! :)
+[2026/12/04 16:07:09 INFO]: 
+[2026/12/04 16:07:09 INFO]:  For your safety, please read the message below:
+[2026/12/04 16:07:09 INFO]:   Never download nLogin from unknown sources.
+[2026/12/04 16:07:09 INFO]:   A modified version may contain malicious software.
+[2026/12/04 16:07:09 INFO]: 
+[2026/12/04 16:07:09 INFO]:  Trusted sources:
+[2026/12/04 16:07:09 INFO]:   Website: nickuc.com
+[2026/12/04 16:07:09 INFO]:   GitHub: github.com/nickuc-com
+[2026/12/04 16:07:09 INFO]:   OpeNLogin installer (from Spigot or GitHub)
+[2026/12/04 16:07:09 INFO]: 
+[2026/12/04 16:07:09 INFO]:  Official support:
+[2026/12/04 16:07:09 INFO]:   Documentation: docs.nickuc.com/nlogin/
+[2026/12/04 16:07:10 INFO]:   Discord: nickuc.com/discord
+[2026/12/04 16:07:10 INFO]:   Email: support@nickuc.com
+[2026/12/04 16:07:10 INFO]: 
+[2026/12/04 16:27:01 INFO]: Successful plugin core shutdown (took 0.00s)

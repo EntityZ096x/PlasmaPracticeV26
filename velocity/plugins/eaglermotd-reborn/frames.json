@@ -1,0 +1,12 @@
+{
+	"frame1": { 
+		"icon": "server-icon.png",
+		"icon_spriteX": 0,
+		"icon_spriteY": 0,
+		"online": "default",
+		"max": "π199eR",
+		"players": "default",
+		"text0": "&4-----&c----&f-- &8&l[ &c&o&lPlasma&7&o&lNetwork &8&l] &f--&c----&4-----",
+		"text1": "&d&lCoding npc once again &r&8|&r &71.5.2 &8- &726.3"
+	}
+}
