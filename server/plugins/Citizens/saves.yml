@@ -1,5 +1,5 @@
 # Citizens NPC Storage
-last-created-npc-id: 327
+last-created-npc-id: 332
 npc:
   '0':
     metadata:
@@ -37,9 +37,9 @@ npc:
         x: 3.5
         y: 64.0
         z: -5.5
-        bodyYaw: 82.09433
-        pitch: -0.2406
-        yaw: 82.0943
+        bodyYaw: 68.11868
+        pitch: 5.0215
+        yaw: 68.1187
       type: PLAYER
       gravity:
         enabled: true
@@ -82,9 +82,9 @@ npc:
         x: 5.5
         y: 64.0
         z: 5.5
-        bodyYaw: 152.51726
-        pitch: 2.4346
-        yaw: 145.7588
+        bodyYaw: 119.05533
+        pitch: 1.2403
+        yaw: 139.0553
       type: PLAYER
     traitnames: owner,scoreboardtrait,spawned,rotationtrait,commandtrait,skintrait,leashedtrait,lookclose,location,type,inventory,chunktickettrait
     name: gotomainworld
@@ -128,9 +128,9 @@ npc:
         x: -2.5
         y: 64.0
         z: -5.5
-        bodyYaw: -16.626518
-        pitch: -1.6756
-        yaw: -16.6265
+        bodyYaw: -18.74186
+        pitch: 12.5858
+        yaw: -18.7419
       type: PLAYER
       gravity:
         enabled: true
@@ -216,9 +216,9 @@ npc:
         x: -4.5
         y: 63.0
         z: -9.5
-        bodyYaw: -25.00605
-        pitch: -10.9468
-        yaw: -25.0061
+        bodyYaw: -23.956474
+        pitch: -4.2694
+        yaw: -23.9565
       type: PLAYER
     traitnames: owner,scoreboardtrait,spawned,rotationtrait,commandtrait,skintrait,leashedtrait,lookclose,location,type,inventory,chunktickettrait
     name: Events
@@ -227,54 +227,3 @@ npc:
       speedmodifier: 1.0
       avoidwater: false
     uuid: bb4d7284-7c1c-4e22-8df0-df6f4e75a3c4
-  '327':
-    metadata:
-      protected: false
-      cached-skin-uuid-name: 3d2c106e-b2ae-33c6-af7e-9cb2e92c0e94
-    traits:
-      scoreboardtrait:
-        tags:
-        - CITIZENS_NPC
-      skintrait:
-        signature: viVTVdocG/nYJ0MErTIfQEgdYI909PLHWKSfEDdgU9X/AGr06k6NaXZ9weyQNEcyX6ptKvfJnctymBVKa/VrfS9mypD1O3J04on+QOgQvM5S3fduGAe4GeaneSZNN2dhIZJzQz5k1K5jPpcz2klQpZlCffYvB7KEkqvbqD2rCxP3QeqTXKovRSR+pdyJ7/MmDbWD3PLsKZoXYsrHdzKZ3lJeVEEfk0cZLZdgLxrqMlmk3irBWcEjBZOAByk6+wICw+wflb6AMa8EOCKGk9giGlLnikQQ7d+3yhOVL1J9fPKGfb86VNxEUPbwXOBPYkWXKTx8jl6XImL2fnY+pt0WrF6XnEW/fBON2WjP35qjceMMN5CW8jkWcRX7xo7cyfkYmkbdKdV+Q2qwtVkPby1SAA8JfoKHd9BaVlEgW9Ac3QMhFcHNU87ttWj+vu2PKXStaQtx0at+MYg4h55nHAjH6gmzOU9mPWXe/3jEgnWtnoK13+iK4CIdD6mK/WyRQ0MiGe26sYXGzSmaXPuaPLqumx0VP2uFsEnxYOg9yWKnkQTnMDeHYG88GF0+S/bx2hR/wGv7jyU1Wj1Fu2Y7X6SU/p8Fkmz84xLbBumrkH3m5Bze0dvWRFxWtowBzAuV42ajrJPWjiBcvlyxE4KOfl74K6jZGaOSP4RQfZ7nVMM9WZI=
-        skinName: 3d2c106e-b2ae-33c6-af7e-9cb2e92c0e94
-        textureRaw: ewogICJ0aW1lc3RhbXAiIDogMTc5NjEwODQyNzExMywKICAicHJvZmlsZUlkIiA6ICI4ZGQ5OWEzMDEwMDA0NTRiYmYwNGU5Mjk3NGIzYWNmMCIsCiAgInByb2ZpbGVOYW1lIiA6ICJQeXIwdGVjaG5payIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS82NjIxMzhkZGFjYzgyM2FiZWQ0ZmY3OTY0ZTgyMjIxMmNlMzlhOTVmOTFhMzU2YTEwNmI5ZTk0OGRjNThlZjA0IgogICAgfQogIH0KfQ==
-      equipment:
-        chestplate:
-          amount: 1
-          meta: rO0ABXNyABpvcmcuYnVra2l0LnV0aWwuaW8uV3JhcHBlcvJQR+zxEm8FAgABTAADbWFwdAAPTGphdmEvdXRpbC9NYXA7eHBzcgA1Y29tLmdvb2dsZS5jb21tb24uY29sbGVjdC5JbW11dGFibGVNYXAkU2VyaWFsaXplZEZvcm0AAAAAAAAAAAIAAkwABGtleXN0ABJMamF2YS9sYW5nL09iamVjdDtMAAZ2YWx1ZXNxAH4ABHhwdXIAE1tMamF2YS5sYW5nLk9iamVjdDuQzlifEHMpbAIAAHhwAAAAA3QAAj09dAAJbWV0YS10eXBldAAIZW5jaGFudHN1cQB+AAYAAAADdAAISXRlbU1ldGF0AAVBUk1PUnNxAH4AA3VxAH4ABgAAAAJ0ABRtaW5lY3JhZnQ6cHJvdGVjdGlvbnQAFG1pbmVjcmFmdDp1bmJyZWFraW5ndXEAfgAGAAAAAnNyABFqYXZhLmxhbmcuSW50ZWdlchLioKT3gYc4AgABSQAFdmFsdWV4cgAQamF2YS5sYW5nLk51bWJlcoaslR0LlOCLAgAAeHAAAAAEc3EAfgATAAAA/w==
-          type: netherite_chestplate
-        helmet:
-          amount: 1
-          meta: rO0ABXNyABpvcmcuYnVra2l0LnV0aWwuaW8uV3JhcHBlcvJQR+zxEm8FAgABTAADbWFwdAAPTGphdmEvdXRpbC9NYXA7eHBzcgA1Y29tLmdvb2dsZS5jb21tb24uY29sbGVjdC5JbW11dGFibGVNYXAkU2VyaWFsaXplZEZvcm0AAAAAAAAAAAIAAkwABGtleXN0ABJMamF2YS9sYW5nL09iamVjdDtMAAZ2YWx1ZXNxAH4ABHhwdXIAE1tMamF2YS5sYW5nLk9iamVjdDuQzlifEHMpbAIAAHhwAAAABHQAAj09dAAJbWV0YS10eXBldAAIZW5jaGFudHN0AAZEYW1hZ2V1cQB+AAYAAAAEdAAISXRlbU1ldGF0AAVBUk1PUnNxAH4AA3VxAH4ABgAAAAJ0ABRtaW5lY3JhZnQ6cHJvdGVjdGlvbnQAFG1pbmVjcmFmdDp1bmJyZWFraW5ndXEAfgAGAAAAAnNyABFqYXZhLmxhbmcuSW50ZWdlchLioKT3gYc4AgABSQAFdmFsdWV4cgAQamF2YS5sYW5nLk51bWJlcoaslR0LlOCLAgAAeHAAAAAEc3EAfgAUAAAA/3NxAH4AFAAAAAE=
-          durability: 1
-          type: netherite_helmet
-        boots:
-          amount: 1
-          meta: rO0ABXNyABpvcmcuYnVra2l0LnV0aWwuaW8uV3JhcHBlcvJQR+zxEm8FAgABTAADbWFwdAAPTGphdmEvdXRpbC9NYXA7eHBzcgA1Y29tLmdvb2dsZS5jb21tb24uY29sbGVjdC5JbW11dGFibGVNYXAkU2VyaWFsaXplZEZvcm0AAAAAAAAAAAIAAkwABGtleXN0ABJMamF2YS9sYW5nL09iamVjdDtMAAZ2YWx1ZXNxAH4ABHhwdXIAE1tMamF2YS5sYW5nLk9iamVjdDuQzlifEHMpbAIAAHhwAAAABHQAAj09dAAJbWV0YS10eXBldAAIZW5jaGFudHN0AAZEYW1hZ2V1cQB+AAYAAAAEdAAISXRlbU1ldGF0AAVBUk1PUnNxAH4AA3VxAH4ABgAAAAJ0ABRtaW5lY3JhZnQ6cHJvdGVjdGlvbnQAFG1pbmVjcmFmdDp1bmJyZWFraW5ndXEAfgAGAAAAAnNyABFqYXZhLmxhbmcuSW50ZWdlchLioKT3gYc4AgABSQAFdmFsdWV4cgAQamF2YS5sYW5nLk51bWJlcoaslR0LlOCLAgAAeHAAAAAEc3EAfgAUAAAA/3NxAH4AFAAAAAE=
-          durability: 1
-          type: netherite_boots
-        off_hand:
-          amount: 1
-          type: totem_of_undying
-        leggings:
-          amount: 1
-          meta: rO0ABXNyABpvcmcuYnVra2l0LnV0aWwuaW8uV3JhcHBlcvJQR+zxEm8FAgABTAADbWFwdAAPTGphdmEvdXRpbC9NYXA7eHBzcgA1Y29tLmdvb2dsZS5jb21tb24uY29sbGVjdC5JbW11dGFibGVNYXAkU2VyaWFsaXplZEZvcm0AAAAAAAAAAAIAAkwABGtleXN0ABJMamF2YS9sYW5nL09iamVjdDtMAAZ2YWx1ZXNxAH4ABHhwdXIAE1tMamF2YS5sYW5nLk9iamVjdDuQzlifEHMpbAIAAHhwAAAAA3QAAj09dAAJbWV0YS10eXBldAAIZW5jaGFudHN1cQB+AAYAAAADdAAISXRlbU1ldGF0AAVBUk1PUnNxAH4AA3VxAH4ABgAAAAJ0ABRtaW5lY3JhZnQ6cHJvdGVjdGlvbnQAFG1pbmVjcmFmdDp1bmJyZWFraW5ndXEAfgAGAAAAAnNyABFqYXZhLmxhbmcuSW50ZWdlchLioKT3gYc4AgABSQAFdmFsdWV4cgAQamF2YS5sYW5nLk51bWJlcoaslR0LlOCLAgAAeHAAAAAEc3EAfgATAAAA/w==
-          type: netherite_leggings
-      location:
-        world: ActualNewLobby
-        worldid: 822878e0-18a8-4625-b926-77d6bfd0569f
-        x: -31.2898
-        y: -58.0
-        z: 41.2353
-        bodyYaw: -104.06485
-        pitch: 0.0
-        yaw: -104.0648
-      type: PLAYER
-    traitnames: scoreboardtrait,spawned,hologramtrait,skintrait,leashedtrait,equipment,location,type,inventory,chunktickettrait
-    name: EntityZ096x's Dummy
-    navigator:
-      usedefaultstuckaction: false
-      speedmodifier: 1.0
-      avoidwater: false
-    uuid: 3db5dc4e-995f-46f1-8a0a-69ab96f51ec6

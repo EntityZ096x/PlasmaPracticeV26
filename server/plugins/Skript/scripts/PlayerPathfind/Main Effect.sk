@@ -1,31 +1,48 @@
-command /test:
+command /test [<text>]:
     trigger:
         if {dummy::%player%} is not set:
             send "&cNo dummy NPC found."
             stop
+
         set {_npc} to {dummy::%player%}
         set {_uuid} to "%uuid of {_npc}%"
+
+        # Capture the player's location ONCE
+        set {_target} to location of player
+        set {PlayerPathfind::%{_uuid}%::target} to {_target}
+
         send "&eCalculating path..."
-        PlayerPathfind_Astar({_npc}, location of player, 1.6)
+        PlayerPathfind_Astar({_npc}, {PlayerPathfind::%{_uuid}%::target}, 1.6)
+
         wait 1 tick
         while {PlayerPathfind::%{_uuid}%::route::status} is "calculating":
             wait 1 tick
+
         if {PlayerPathfind::%{_uuid}%::route::status} is "successful":
             send "&aPath found! Drawing route."
             set {_total} to size of {PlayerPathfind::%{_uuid}%::route::waypoints::*}
-            loop 100 times:
-                loop {PlayerPathfind::%{_uuid}%::route::waypoints::*}:
-                    set {_point} to loop-value-2
-                    set {_index} to loop-index-1
-                    set {_progress} to ({_index} - 1) / ({_total} - 1)
-                    if {_progress} <= 0.5:
-                        set {_red} to 255
-                        set {_green} to round(510 * {_progress})
-                    else:
-                        set {_red} to round(510 * (1 - {_progress}))
-                        set {_green} to 255
-                    set {_blue} to 0
-                    draw 5 of dust using dustOption(rgb({_red}, {_green}, {_blue}), 1) at {_point} with offset vector(0, 0, 0) with force
-                wait 2 ticks
+
+            if arg-1 is not set:
+                loop 100 times:
+                    loop {PlayerPathfind::%{_uuid}%::route::waypoints::*}:
+                        draw 1 of dust using dustOption(rgb(255, 0, 0), 1) at loop-value-2 with force
+                    wait 2 ticks
+            else:
+                loop 10000 times:
+                    if distance between {_npc} and {PlayerPathfind::%{_uuid}%::target} < 2:
+                        send "[PlayerPathfind] pathfinding complete!" to console
+                        stop
+
+                    set {_lastvisiblewaypoint} to {PlayerPathfind::%{_uuid}%::route::waypoints::1}
+
+                    loop {PlayerPathfind::%{_uuid}%::route::waypoints::*}:
+                        draw 1 of dust using dustOption(rgb(255, 0, 0), 1) at loop-value-2 with force
+
+                        if {_npc} has direct line of sight to loop-value-2:
+                            set {_lastvisiblewaypoint} to loop-value-2
+
+                    PlayerPathfind_move({_npc}, {_lastvisiblewaypoint})
+                    draw 5 of dust using dustOption(rgb(255, 255, 0), 1) at {_lastvisiblewaypoint} with force
+                    wait 1 tick
         else:
             send "&cPathfinding failed: %{PlayerPathfind::%{_uuid}%::route::status}%"

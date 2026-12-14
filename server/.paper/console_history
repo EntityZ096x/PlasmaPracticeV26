@@ -1481,3 +1481,6 @@
 1797265604365:sk reload /server/
 1797266425208:t can u build a suicide machine for me
 1797266767285:sk reload /server/
+1797268154156:sk reload /Dummy/
+1797268369047:sk reload /Dummy/AI/
+1797268852412:sk reload /PlayerPathfind/

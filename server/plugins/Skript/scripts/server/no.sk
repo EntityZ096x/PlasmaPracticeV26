@@ -5,6 +5,14 @@ every 3 ticks:
             set y coordinate of {_loc} to -68
             teleport loop-entity to {_loc}
 
-command /leashme:
+command /leashthisbitch:
     trigger:
-        leash player to player
+        leash player's targeted entity to player
+
+command /floatingstand:
+    trigger:
+        spawn armor stand at player's location
+        set {_stand} to last spawned entity
+        set gravity of {_stand} to false
+        set invisibility of {_stand} to true
+        set marker of {_stand} to false

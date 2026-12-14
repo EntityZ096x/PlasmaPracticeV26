@@ -32,3 +32,5 @@
 16:18:49.907 INFO  Limbo -- Player JustDan12 disconnected (/86.84.211.96:56532) [V1_21_11]
 16:25:43.695 INFO  Limbo -- Player JustDan12 connected (/86.84.211.96:54712) [V1_21_11]
 16:25:52.006 INFO  Limbo -- Player JustDan12 disconnected (/86.84.211.96:54712) [V1_21_11]
+18:12:59.856 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:41290) [V1_21_11]
+18:15:04.585 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:41290) [V1_21_11]

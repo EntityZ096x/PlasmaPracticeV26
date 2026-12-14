@@ -1,24 +1,58 @@
 function Dummy_AI(p: player):
     set {_npc} to {dummy::%{_p}%}
+    set {_uuid} to "%uuid of {_npc}%"
+    set {_shield} to false
+    set {_lastTarget} to location of {_p}
+    set {_hasRoute} to false
     while {dummy::%{_p}%::AI} is set:
         wait 1 tick
         set {_target} to {_p}
         if {_npc} is dead:
             stop
-
-        if {dummy::%{_p}%::AI} is "blocking":
-            make {_npc} look at {_target}'s location
-            set {_npc}'s tool to a shield
-            enchant {_npc}'s tool with unbreaking 100
+        set {_mode} to {dummy::%{_p}%::AI}
+        if {_mode} is "blocking":
+            make {_npc} look at location of {_target}
+            if {_shield} is false:
+                set {_npc}'s tool to a shield
+                enchant {_npc}'s tool with unbreaking 100
+                set {_shield} to true
             if {_npc}'s cooldown for shield isn't greater than 0 seconds:
                 set citizen using held item of {_npc} to true
             else:
                 set citizen using held item of {_npc} to false
         else:
             set citizen using held item of {_npc} to false
-        
-        if {dummy::%{_p}%::AI} is "idle":
-            make {_npc} look at {_target}'s location
-
-
-        
+            set {_shield} to false
+        if {_mode} is "idle":
+            make {_npc} look at location of {_target}
+        if {_mode} is "follow":
+            make {_npc} look at location of {_target}
+            set {_distance} to distance between {_npc} and {_target}
+            if {_distance} <= 3:
+                delete {PlayerPathfind::%{_uuid}%::route::*}
+                set {_hasRoute} to false
+            else:
+                set {_targetLoc} to location of {_target}
+                if {_npc} has direct line of sight to {_targetLoc}:
+                    PlayerPathfind_move({_npc}, {_targetLoc})
+                else:
+                    if {_hasRoute} is false:
+                        if {PlayerPathfind::%{_uuid}%::route::status} is not "calculating":
+                            set {_lastTarget} to {_targetLoc}
+                            set {_hasRoute} to true
+                            PlayerPathfind_Astar({_npc}, {_targetLoc}, 1.6)
+                    else if distance between {_lastTarget} and {_targetLoc} > 2:
+                        if {PlayerPathfind::%{_uuid}%::route::status} is not "calculating":
+                            set {_lastTarget} to {_targetLoc}
+                            set {_hasRoute} to true
+                            PlayerPathfind_Astar({_npc}, {_targetLoc}, 1.6)
+                    if {PlayerPathfind::%{_uuid}%::route::status} is "successful":
+                        set {_targetloc} to {PlayerPathfind::%{_uuid}%::route::waypoints::1}
+                        loop {PlayerPathfind::%{_uuid}%::route::waypoints::*}:
+                            if {_npc} has direct line of sight to loop-value:
+                                set {_targetloc} to loop-value
+                        PlayerPathfind_move({_npc}, {_targetloc})
+                    else if {PlayerPathfind::%{_uuid}%::route::status} is "failed":
+                        set {_hasRoute} to false
+                    else if {PlayerPathfind::%{_uuid}%::route::status} is "out_of_nodes":
+                        set {_hasRoute} to false

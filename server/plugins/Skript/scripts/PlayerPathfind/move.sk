@@ -1,2 +1,7 @@
 function PlayerPathfind_move(npc: living entity, loc: location):
-    push {_npc} towards {_loc} at speed 0.1
+    force {_npc} to look at {_loc}
+    if {_npc} is on the ground:
+        set {_speed} to 0.2
+        if {_npc}'s food level > 3:
+            
+        push {_npc} forwardsbutsideways at speed {_speed} * 0.5 limited at speed {_speed}

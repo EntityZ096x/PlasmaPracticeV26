@@ -73,6 +73,10 @@ on resurrect:
             set {_dummy}'s boots to {_boots}
             set {_dummy}'s offhand item to totem of undying
 
+on death:
+    if victim is a npc:
+        force victim to respawn
+
 on leave:
     if {dummy::%player%} is set:
         set {_npc} to {dummy::%player%}
