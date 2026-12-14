@@ -1,0 +1,152 @@
+12:23:08.113 ERROR Limbo -- Cannot start server: 
+org.spongepowered.configurate.loader.ParsingException: []: Unknown error occurred while loading
+	at org.spongepowered.configurate.loader.AbstractConfigurationLoader.load(AbstractConfigurationLoader.java:171)
+	at org.spongepowered.configurate.loader.AbstractConfigurationLoader.load(AbstractConfigurationLoader.java:69)
+	at org.spongepowered.configurate.loader.ConfigurationLoader.load(ConfigurationLoader.java:56)
+	at ua.nanit.limbo.configuration.LimboConfig.load(LimboConfig.java:97)
+	at ua.nanit.limbo.server.LimboServer.start(LimboServer.java:51)
+	at ua.nanit.limbo.NanoLimbo.main(NanoLimbo.java:27)
+Caused by: while parsing a block mapping
+ in 'reader', line 55, column 3:
+      enable: true
+      ^
+expected <block end>, but found '<scalar>'
+ in 'reader', line 62, column 10:
+      text: "<bold><italic><gradient:#941800: ... 
+             ^
+
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.parser.ParserImpl$ParseBlockMappingKey.produce(ParserImpl.java:654)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.parser.ParserImpl.peekEvent(ParserImpl.java:161)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.comments.CommentEventsCollector$1.peek(CommentEventsCollector.java:57)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.comments.CommentEventsCollector$1.peek(CommentEventsCollector.java:43)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.comments.CommentEventsCollector.collectEvents(CommentEventsCollector.java:136)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.comments.CommentEventsCollector.collectEvents(CommentEventsCollector.java:116)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeScalarNode(Composer.java:249)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeNode(Composer.java:214)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeValueNode(Composer.java:396)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeMappingChildren(Composer.java:361)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeMappingNode(Composer.java:329)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeNode(Composer.java:218)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeValueNode(Composer.java:396)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeMappingChildren(Composer.java:361)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeMappingNode(Composer.java:329)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeNode(Composer.java:218)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.getNode(Composer.java:141)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.getSingleNode(Composer.java:167)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.constructor.BaseConstructor.getSingleData(BaseConstructor.java:179)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.Yaml.loadFromReader(Yaml.java:508)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.Yaml.load(Yaml.java:461)
+	at org.spongepowered.configurate.yaml.YamlConfigurationLoader.loadInternal(YamlConfigurationLoader.java:207)
+	at org.spongepowered.configurate.yaml.YamlConfigurationLoader.loadInternal(YamlConfigurationLoader.java:48)
+	at org.spongepowered.configurate.loader.AbstractConfigurationLoader.load(AbstractConfigurationLoader.java:161)
+	... 5 common frames omitted
+12:27:31.509 ERROR Limbo -- Cannot start server: 
+org.spongepowered.configurate.loader.ParsingException: []: Unknown error occurred while loading
+	at org.spongepowered.configurate.loader.AbstractConfigurationLoader.load(AbstractConfigurationLoader.java:171)
+	at org.spongepowered.configurate.loader.AbstractConfigurationLoader.load(AbstractConfigurationLoader.java:69)
+	at org.spongepowered.configurate.loader.ConfigurationLoader.load(ConfigurationLoader.java:56)
+	at ua.nanit.limbo.configuration.LimboConfig.load(LimboConfig.java:97)
+	at ua.nanit.limbo.server.LimboServer.start(LimboServer.java:51)
+	at ua.nanit.limbo.NanoLimbo.main(NanoLimbo.java:27)
+Caused by: while parsing a block mapping
+ in 'reader', line 55, column 3:
+      enable: true
+      ^
+expected <block end>, but found '<scalar>'
+ in 'reader', line 62, column 10:
+      text: "<bold><italic><gradient:#941800: ... 
+             ^
+
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.parser.ParserImpl$ParseBlockMappingKey.produce(ParserImpl.java:654)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.parser.ParserImpl.peekEvent(ParserImpl.java:161)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.comments.CommentEventsCollector$1.peek(CommentEventsCollector.java:57)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.comments.CommentEventsCollector$1.peek(CommentEventsCollector.java:43)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.comments.CommentEventsCollector.collectEvents(CommentEventsCollector.java:136)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.comments.CommentEventsCollector.collectEvents(CommentEventsCollector.java:116)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeScalarNode(Composer.java:249)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeNode(Composer.java:214)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeValueNode(Composer.java:396)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeMappingChildren(Composer.java:361)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeMappingNode(Composer.java:329)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeNode(Composer.java:218)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeValueNode(Composer.java:396)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeMappingChildren(Composer.java:361)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeMappingNode(Composer.java:329)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.composeNode(Composer.java:218)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.getNode(Composer.java:141)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.composer.Composer.getSingleNode(Composer.java:167)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.constructor.BaseConstructor.getSingleData(BaseConstructor.java:179)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.Yaml.loadFromReader(Yaml.java:508)
+	at org.spongepowered.configurate.yaml.internal.snakeyaml.Yaml.load(Yaml.java:461)
+	at org.spongepowered.configurate.yaml.YamlConfigurationLoader.loadInternal(YamlConfigurationLoader.java:207)
+	at org.spongepowered.configurate.yaml.YamlConfigurationLoader.loadInternal(YamlConfigurationLoader.java:48)
+	at org.spongepowered.configurate.loader.AbstractConfigurationLoader.load(AbstractConfigurationLoader.java:161)
+	... 5 common frames omitted
+12:32:43.514 INFO  Limbo -- Starting server...
+12:32:44.730 INFO  Limbo -- Server started on localhost/127.0.0.1:65535
+12:32:45.774 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:46090) [V1_21_11]
+12:32:54.032 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:46090) [V1_21_11]
+12:41:50.701 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:49406) [V1_21_11]
+12:41:55.003 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:49406) [V1_21_11]
+12:43:21.578 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:38728) [V1_21_11]
+12:43:34.656 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:38728) [V1_21_11]
+12:49:45.634 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:41940) [V1_21_11]
+12:49:49.426 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:41940) [V1_21_11]
+12:51:20.985 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:46996) [V1_21_11]
+12:51:21.325 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:46996) [V1_21_11]
+13:02:11.852 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:53962) [V1_21_11]
+13:02:15.860 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:53962) [V1_21_11]
+13:03:59.140 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:34140) [V1_21_11]
+13:04:02.822 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:34140) [V1_21_11]
+13:12:28.866 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:39594) [V1_21_11]
+13:12:33.616 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:39594) [V1_21_11]
+13:20:47.682 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:34314) [V1_21_11]
+13:20:51.115 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:34314) [V1_21_11]
+13:39:13.976 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:42694) [V1_21_11]
+13:39:18.259 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:42694) [V1_21_11]
+13:54:37.051 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:40924) [V1_21_11]
+13:54:42.855 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:40924) [V1_21_11]
+14:03:39.597 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:47834) [V1_21_11]
+14:03:44.109 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:47834) [V1_21_11]
+14:16:18.721 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:49446) [V1_21_11]
+14:16:22.456 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:49446) [V1_21_11]
+14:30:57.804 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:34696) [V1_21_11]
+14:31:01.303 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:34696) [V1_21_11]
+14:38:36.906 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:43276) [V1_21_11]
+14:38:41.294 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:43276) [V1_21_11]
+14:50:00.040 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:38894) [V1_21_11]
+14:50:00.276 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:38894) [V1_21_11]
+14:50:26.146 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:47468) [V1_21_11]
+14:50:29.647 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:47468) [V1_21_11]
+14:52:48.845 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:56570) [V1_21_11]
+14:52:52.699 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:56570) [V1_21_11]
+14:59:46.357 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:50280) [V1_21_11]
+14:59:49.740 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:50280) [V1_21_11]
+15:09:20.339 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:39290) [V1_21_11]
+15:09:25.200 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:39290) [V1_21_11]
+15:12:15.905 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:52998) [V1_21_11]
+15:12:20.794 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:52998) [V1_21_11]
+15:28:46.929 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:47944) [V1_21_11]
+15:28:51.944 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:47944) [V1_21_11]
+15:42:48.775 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:51290) [V1_21_11]
+15:42:52.388 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:51290) [V1_21_11]
+15:57:41.004 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:51500) [V1_21_11]
+15:57:51.505 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:51500) [V1_21_11]
+16:09:45.841 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:60036) [V1_21_11]
+16:09:49.680 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:60036) [V1_21_11]
+16:13:18.799 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:52794) [V1_21_11]
+16:13:23.649 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:52794) [V1_21_11]
+16:28:32.177 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:45496) [V1_21_11]
+16:28:35.927 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:45496) [V1_21_11]
+16:28:37.979 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:45498) [V1_21_11]
+16:28:41.348 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:45498) [V1_21_11]
+16:48:12.275 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:42756) [V1_21_11]
+16:48:16.903 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:42756) [V1_21_11]
+18:03:49.710 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:37452) [V1_21_11]
+18:03:56.689 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:37452) [V1_21_11]
+18:22:12.623 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:50692) [V1_21_11]
+18:22:16.856 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:50692) [V1_21_11]
+18:40:35.655 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:35052) [V1_21_11]
+18:40:39.017 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:35052) [V1_21_11]
+18:52:00.907 INFO  Limbo -- Player EntityZ096x connected (/77.172.157.87:36430) [V1_21_11]
+18:52:05.888 INFO  Limbo -- Player EntityZ096x disconnected (/77.172.157.87:36430) [V1_21_11]

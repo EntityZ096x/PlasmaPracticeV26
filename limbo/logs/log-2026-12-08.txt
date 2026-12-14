@@ -1,0 +1,8 @@
+15:12:40.469 INFO  Limbo -- Starting server...
+15:12:46.381 INFO  Limbo -- Server started on localhost/127.0.0.1:65535
+15:14:07.136 INFO  Limbo -- Player EntityZ096x connected (/95.128.90.66:59342) [V1_21_11]
+15:14:20.040 INFO  Limbo -- Player JustDan28 connected (/95.128.90.66:41684) [V1_21_11]
+15:14:24.826 INFO  Limbo -- Player JustDan28 disconnected (/95.128.90.66:41684) [V1_21_11]
+15:14:30.413 INFO  Limbo -- Player JustDan12 connected (/95.128.90.66:45126) [V1_21_11]
+15:15:12.843 INFO  Limbo -- Player EntityZ096x disconnected (/95.128.90.66:59342) [V1_21_11]
+15:15:13.004 INFO  Limbo -- Player JustDan12 disconnected (/95.128.90.66:45126) [V1_21_11]
