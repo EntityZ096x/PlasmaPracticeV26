@@ -4,3 +4,7 @@ every 3 ticks:
             set {_loc} to loop-entity's location
             set y coordinate of {_loc} to -68
             teleport loop-entity to {_loc}
+
+command /leashme:
+    trigger:
+        leash player to player
