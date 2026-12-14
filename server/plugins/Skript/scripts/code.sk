@@ -1,0 +1,39 @@
+on load:
+    delete {codes::*}
+    add "BruhGuy123wasHere" to {codes::*}
+    add "diddled" to {codes::*}
+    add "nosy_boy" to {codes::*}
+    add "+9999 aura" to {codes::*}
+    add "67" to {codes::*}
+    add "bombaclat" to {codes::*}
+
+command /code [<text>]:
+    trigger:
+        if {codes::*} does not contain arg-1:
+            send "&r<#ff0000>This code either doesn't exist or expired."
+            stop
+        if {codes.%arg-1%::*} contains player:
+            send "&r<#ff0000>You've already redeemed this code!"
+            stop
+        if arg-1 is "BruhGuy123wasHere":
+            set {_prisms} to 100
+        if arg-1 is "diddled":
+            set {_prisms} to 100
+        if arg-1 is "nosy_boy":
+            set {_prisms} to 10
+        if arg-1 is "67":
+            set {_prisms} to -67
+        if arg-1 is "+9999 aura":
+            set {_prisms} to -9999
+        if arg-1 is "+9999 aura":
+            set {_message} to "some walahi."
+
+        add {_prisms} to {CurrencyPremium.%player's name%}
+        if {_message} is not set:
+            send "<gradient:#9E00FF:#FF00B3>You've redeemed the code '%arg-1%' for %{_prisms}% ✦ Prisms!</gradient>"
+        else:
+            send "<gradient:#9E00FF:#FF00B3>You've redeemed the code '%arg-1%' for %{_message}%</gradient>"
+
+        add player to {codes.%arg-1%::*}
+        
+        

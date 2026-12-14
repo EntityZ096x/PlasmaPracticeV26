@@ -1,0 +1,24 @@
+function Dummy_AI(p: player):
+    set {_npc} to {dummy::%{_p}%}
+    while {dummy::%{_p}%::AI} is set:
+        wait 1 tick
+        set {_target} to {_p}
+        if {_npc} is dead:
+            stop
+
+        if {dummy::%{_p}%::AI} is "blocking":
+            make {_npc} look at {_target}'s location
+            set {_npc}'s tool to a shield
+            enchant {_npc}'s tool with unbreaking 100
+            if {_npc}'s cooldown for shield isn't greater than 0 seconds:
+                set citizen using held item of {_npc} to true
+            else:
+                set citizen using held item of {_npc} to false
+        else:
+            set citizen using held item of {_npc} to false
+        
+        if {dummy::%{_p}%::AI} is "idle":
+            make {_npc} look at {_target}'s location
+
+
+        

@@ -1,0 +1,103 @@
+function Dummy_settings(p: player):
+    if {dummy::%{_p}%} is not set:
+        send "<#ff0000>You don't have a dummy!" to {_p}
+        stop
+    set {_gui} to chest inventory with 4 rows named "&r&8Dummy Settings"
+    loop 54 times:
+        set slot (loop-number - 1) of {_gui} to gray stained glass pane named ""
+    
+    if {dummy::%{_p}%::settings::agressionlvl} is not set:
+        set {dummy::%{_p}%::settings::agressionlvl} to 0
+    set slot 10 of {_gui} to a netherite sword named "<#ff0000>&lEdit agression level" with lore "&7Current: %{dummy::%{_p}%::settings::agressionlvl}%"
+    
+    if {dummy::%{_p}%::AI} is "idle":
+        set slot 11 of {_gui} to a armor stand named "&e&lIdle" with lore "&7Status: &aEnabled"
+        force slot 11 of {_gui} to glint
+    else:
+        set slot 11 of {_gui} to a armor stand named "&e&lIdle" with lore "&7Status: <#ff0000>Disabled"
+
+    if {dummy::%{_p}%::AI} is "attack":
+        set slot 12 of {_gui} to a skeleton skull named "<#ff0000>&lHunt Players" with lore "&7Status: &aEnabled"
+        force slot 12 of {_gui} to glint
+    else:
+        set slot 12 of {_gui} to a player head named "<#ff0000>&lHunt Players" with lore "&7Status: <#ff0000>Disabled"
+
+    if {dummy::%{_p}%::AI} is "blocking":
+        set slot 13 of {_gui} to a shield named "&e&lBlocking" with lore "&7Status: &aEnabled"
+        force slot 13 of {_gui} to glint
+    else:
+        set slot 13 of {_gui} to a shield named "&e&lBlocking" with lore "&7Status: <#ff0000>Disabled"
+    if {dummy::%{_p}%::AI} is "follow":
+        set slot 14 of {_gui} to a shield named "&e&lFollow" with lore "&7Status: &aEnabled"
+        force slot 14 of {_gui} to glint
+    else:
+        set slot 14 of {_gui} to a shield named "&e&lFollow" with lore "&7Status: <#ff0000>Disabled"
+
+    open {_gui} to {_p}
+
+
+function Dummy_agroSettings(p: player):
+    set {_gui} to chest inventory with 2 rows named "&r&8Dummy » Agression level"
+    loop 54 times:
+        set slot (loop-number - 1) of {_gui} to gray stained glass pane named ""
+    
+    set slot 0 of {_gui} to white wool named "&f&lZilver2 (Level 1)" with lore "&7Don't know how to sprint, cant", "&7do shit, only sword spam."
+    set slot 1 of {_gui} to amethyst block named "<#A327F5>&l234565432 (Level 2)" with lore "&7Misses 60%% of the time, gets", "&7juked and can do basic macing and", "&7misses 90%% of the pearl catching."
+    set slot 2 of {_gui} to lapis block named "&9&lwhydubanme (Level 3)" with lore "&7Misses 50%% of the time, can “elymace”."
+    set slot 3 of {_gui} to diamond block named "&b&lQuantumEcho (Level 4)" with lore "&7Misses 40%% of the time, can sometimes", "&7elymace, can a little attribute swap."
+    set slot 4 of {_gui} to emerald block named "&a&lThe_soulstealer4 (Level 5)" with lore "&7Misses only 30%% of the time,", "&7can sometimes elymace, can lunge swap."
+    set slot 5 of {_gui} to gold block named "&e&lClstial (Level 6)" with lore "&7Misses on special occasions, can sometimes", "&7stunslam, can all attribute swaps."
+    set slot 6 of {_gui} to resin bricks named "<#FF6A00>&lEntityZ096x (Level 7)" with lore "&7Misses on special occasions, can", "&7elymace, can stunslam, WILL ragebait"
+    set slot 7 of {_gui} to redstone block named "<#FF0000>&lJustDan12 (Level 8)" with lore "&7Misses on special occasions, can breach swap"
+    set slot 8 of {_gui} to netherite block named "<#251538>&lBruhGuy123 (Level 9)" with lore "&7Hydrogen Bomb Vs Coughing baby", "&7(you are the baby)"
+
+    force slot {dummy::%{_p}%::settings::agressionlvl} - 1 of {_gui} to glint
+
+    set slot 17 of {_gui} to barrier named "<#ff0000>&lReturn" with lore "&7Click to go back."
+
+    open {_gui} to {_p}
+
+on inventory click:
+    if event-inventory's name contains "&r&8Dummy":
+        cancel event
+        if event-inventory's name is "&r&8Dummy Settings":
+            if event-slot is 10:
+                Dummy_agroSettings(player)
+            if event-slot is 12:
+                delete {dummy::%player%::AI}
+                wait 1 tick
+                set {dummy::%player%::AI} to "attack"
+                send "&aMade your dummy agressive!" to player
+                Dummy_settings(player)
+                Dummy_AI(player)
+            if event-slot is 11:
+                delete {dummy::%player%::AI}
+                wait 1 tick
+                set {dummy::%player%::AI} to "idle"
+                send "&aMade your dummy idle!" to player
+                Dummy_settings(player)
+                Dummy_AI(player)
+            if event-slot is 13:
+                delete {dummy::%player%::AI}
+                wait 1 tick
+                set {dummy::%player%::AI} to "blocking"
+                send "&aMade your dummy defend!" to player
+                Dummy_settings(player)
+                Dummy_AI(player)
+            if event-slot is 14:
+                delete {dummy::%player%::AI}
+                wait 1 tick
+                set {dummy::%player%::AI} to "follow"
+                send "&aMade your dummy follow you!" to player
+                Dummy_settings(player)
+                Dummy_AI(player)
+        if event-inventory's name is "&r&8Dummy » Agression level":
+            loop 9 times:
+                if loop-number - 1 is event-slot:
+                    set {dummy::%player%::settings::agressionlvl} to loop-number
+                    send "&aSet dummy's agression level to &e%{dummy::%player%::settings::agressionlvl}%&a!"
+                    Dummy_agroSettings(player)
+            if event-slot is 17:
+                Dummy_settings(player)
+
+

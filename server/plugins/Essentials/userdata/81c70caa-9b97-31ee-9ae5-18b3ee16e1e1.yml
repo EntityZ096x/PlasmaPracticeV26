@@ -1,0 +1,72 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 127.0.0.1
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 1795693109916
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1795693496702
+  login: 1795692519729
+money: '1016.53'
+last-account-name: Clstial
+logoutlocation:
+  world: 7b9c097a-ad9d-4d26-a7b2-881d0b9555ed
+  world-name: KitPvP
+  x: -19.85020855480222
+  y: 70.0
+  z: 31.301836877275072
+  yaw: -17.247650146484375
+  pitch: -65.40007781982422
+lastlocation:
+  world: 7b9c097a-ad9d-4d26-a7b2-881d0b9555ed
+  world-name: KitPvP
+  x: -19.85020855480222
+  y: 70.0
+  z: 31.301836877275072
+  yaw: -17.247650146484375
+  pitch: -65.40007781982422
+homes:
+  home:
+    world: ae3fd088-f335-4304-928c-e6a701fdd5bc
+    world-name: Survival
+    x: 19897.41450665428
+    y: 69.0
+    z: 15033.619891238703
+    yaw: 24.75048065185547
+    pitch: -1.9500330686569214
+  cave:
+    world: ae3fd088-f335-4304-928c-e6a701fdd5bc
+    world-name: Survival
+    x: -76.69790421262863
+    y: 57.0
+    z: 209.00875142315965
+    yaw: -39.60050964355469
+    pitch: 20.250038146972656
+  village:
+    world: ae3fd088-f335-4304-928c-e6a701fdd5bc
+    world-name: Survival
+    x: 19908.5
+    y: 94.0
+    z: 15046.5
+    yaw: 6.749967098236084
+    pitch: -2.1000020503997803
+  s:
+    world: ae3fd088-f335-4304-928c-e6a701fdd5bc
+    world-name: Survival
+    x: 19883.564174702227
+    y: 69.0
+    z: 15048.300000011921
+    yaw: 89.70052337646484
+    pitch: 26.399913787841797

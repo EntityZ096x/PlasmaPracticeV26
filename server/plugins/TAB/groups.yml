@@ -1,0 +1,40 @@
+#Owner:
+#  tabprefix: "&0&l[&a&lOwner&0&l] &a"
+#  tagprefix: "&2&lOwner &a"
+default:
+  tagprefix: "&7"
+
+vip:
+  tagprefix: "<#FF8000>&lVIP&r <#FF8000>[ &r"
+  tagsuffix: "<#FF8000> ]&r"
+vip+:
+  tagprefix: "<#FF8000>&lVIP+&r <#FF8000>[ &r"
+  tagsuffix: "<#FF8000> ]&r"
+elite:
+  tagprefix: "<#FF0000>&lElite&r <#FF0000>&l|</bold>[ &r<#FFE8E8>"
+  tagsuffix: "<#FF3000> ]&l|&r"
+
+admin:
+  tagprefix: "&e&lAdmin &k&l||&r "
+  tagsuffix: " &e&k&l||&r"
+
+owner:
+  tagprefix: "&r<#ff0000>&lOwner &r<#ff0000>&k&l|||&r "
+  tagsuffix: " &r<#ff0000>&k&l|||&r"
+femboyowner:
+  tagprefix: "&r<gradient:#FF00B3:#9E00FF>&lFemboy &k&l|||&r "
+  tagsuffix: " &r<gradient:#9E00FF:#FF00B3>&k&l|||&r"
+
+ # default settings for all groups, all groups will take properties from this section unless player's primary group overrides a specific setting
+_DEFAULT_:
+  tabprefix: ""
+  tagprefix: ""
+  customtabname: "%player%"
+  tabsuffix: ""
+  tagsuffix: ""
+
+per-world:
+  world1:
+    Owner:
+      tabprefix: "&0&l[&a&lOwner&0&l] &a"
+      tagprefix: "&2&lOwner &a"

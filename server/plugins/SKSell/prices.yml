@@ -1,0 +1,326 @@
+
+# =====================================================================
+#  SKSell - the price table
+# =====================================================================
+
+categories:
+
+  crops:
+    display-name: 'Crops'
+    color: '&#FFA500'
+    noun: 'crops'
+    icon: WHEAT
+    menu-slot: 9
+    items:
+      WHEAT: 5
+      CARROT: 5
+      POTATO: 5
+      BEETROOT: 5
+      BEETROOT_SEEDS: 5
+      WHEAT_SEEDS: 5
+      MELON: 5
+      MELON_SLICE: 5
+      MELON_SEEDS: 5
+      PUMPKIN: 5
+      PUMPKIN_SEEDS: 5
+      SUGAR_CANE: 5
+      CACTUS: 5
+      BAMBOO: 5
+      COCOA_BEANS: 5
+      SWEET_BERRIES: 5
+      GLOW_BERRIES: 5
+      NETHER_WART: 5
+      KELP: 5
+      DRIED_KELP: 5
+      CHORUS_FRUIT: 5
+      CHORUS_FLOWER: 5
+      APPLE: 5
+      BROWN_MUSHROOM: 5
+      RED_MUSHROOM: 5
+      CRIMSON_FUNGUS: 5
+      WARPED_FUNGUS: 5
+      CRIMSON_ROOTS: 5
+      WARPED_ROOTS: 5
+      TWISTING_VINES: 5
+      WEEPING_VINES: 5
+      TORCHFLOWER: 5
+      TORCHFLOWER_SEEDS: 5
+      PITCHER_PLANT: 5
+      PITCHER_POD: 5
+
+  ores:
+    display-name: 'Ores'
+    color: '&#6B4F70'
+    noun: 'ores'
+    icon: NETHERITE_INGOT
+    menu-slot: 10
+    items:
+      COAL: 5
+      COPPER_INGOT: 12.5
+      IRON_INGOT: 50
+      REDSTONE: 12.5
+      GOLD_INGOT: 125
+      EMERALD: 125
+      LAPIS_LAZULI: 125
+      DIAMOND: 2500
+      ANCIENT_DEBRIS: 3750
+      NETHERITE_INGOT: 15000
+
+      COAL_ORE: 5
+      COPPER_ORE: 12.5
+      IRON_ORE: 50
+      REDSTONE_ORE: 12.5
+      GOLD_ORE: 125
+      EMERALD_ORE: 125
+      LAPIS_ORE: 125
+      DIAMOND_ORE: 2500
+
+  mobs:
+    display-name: 'Mobs'
+    color: '&6'
+    noun: 'mob drops'
+    icon: ROTTEN_FLESH
+    menu-slot: 11
+    items:
+      ROTTEN_FLESH: 5
+      BONE: 5
+      BONE_MEAL: 5
+      STRING: 5
+      SPIDER_EYE: 5
+      GUNPOWDER: 5
+      ENDER_PEARL: 5
+      SLIME_BALL: 5
+      MAGMA_CREAM: 5
+      BLAZE_ROD: 5
+      BLAZE_POWDER: 5
+      GHAST_TEAR: 5
+      PHANTOM_MEMBRANE: 5
+      SHULKER_SHELL: 50
+      INK_SAC: 5
+      GLOW_INK_SAC: 5
+      FEATHER: 5
+      LEATHER: 5
+      RABBIT_HIDE: 5
+      RABBIT_FOOT: 5
+      RABBIT: 5
+      BEEF: 5
+      PORKCHOP: 5
+      CHICKEN: 5
+      MUTTON: 5
+      COD: 5
+      SALMON: 5
+      TROPICAL_FISH: 5
+      PUFFERFISH: 5
+      EGG: 5
+      TURTLE_SCUTE: 5
+      ARMADILLO_SCUTE: 5
+      HONEYCOMB: 5
+      HONEY_BOTTLE: 5
+      NAUTILUS_SHELL: 5
+      HEART_OF_THE_SEA: 5
+      WITHER_SKELETON_SKULL: 5
+      SKELETON_SKULL: 5
+      CREEPER_HEAD: 5
+      ZOMBIE_HEAD: 5
+      DRAGON_HEAD: 5
+      TURTLE_EGG: 5
+
+  natural:
+    display-name: 'Natural'
+    color: '&a'
+    noun: 'natural items'
+    icon: GRASS_BLOCK
+    menu-slot: 12
+    items:
+      OAK_LOG: 2
+      SPRUCE_LOG: 2
+      BIRCH_LOG: 2
+      JUNGLE_LOG: 2
+      ACACIA_LOG: 2
+      DARK_OAK_LOG: 2
+      MANGROVE_LOG: 2
+      CHERRY_LOG: 2
+      PALE_OAK_LOG: 2
+
+  armor:
+    display-name: 'Gear'
+    color: '&#6B4F70'
+    noun: 'equipment'
+    icon: NETHERITE_HELMET
+    menu-slot: 13
+    items:
+      LEATHER_HELMET: 50
+      LEATHER_CHESTPLATE: 80
+      LEATHER_LEGGINGS: 70
+      LEATHER_BOOTS: 40
+
+      CHAINMAIL_HELMET: 250
+      CHAINMAIL_CHESTPLATE: 400
+      CHAINMAIL_LEGGINGS: 350
+      CHAINMAIL_BOOTS: 200
+
+      GOLDEN_HELMET: 150
+      GOLDEN_CHESTPLATE: 250
+      GOLDEN_LEGGINGS: 225
+      GOLDEN_BOOTS: 125
+
+      IRON_HELMET: 350
+      IRON_CHESTPLATE: 600
+      IRON_LEGGINGS: 500
+      IRON_BOOTS: 300
+
+      DIAMOND_HELMET: 6000
+      DIAMOND_CHESTPLATE: 10000
+      DIAMOND_LEGGINGS: 9000
+      DIAMOND_BOOTS: 5000
+
+      NETHERITE_HELMET: 27500
+      NETHERITE_CHESTPLATE: 37500
+      NETHERITE_LEGGINGS: 32500
+      NETHERITE_BOOTS: 25000
+
+      WOODEN_SWORD: 10
+      WOODEN_PICKAXE: 12.5
+      WOODEN_AXE: 12.5
+      WOODEN_SHOVEL: 5
+      WOODEN_HOE: 7.5
+
+      STONE_SWORD: 20
+      STONE_PICKAXE: 25
+      STONE_AXE: 25
+      STONE_SHOVEL: 10
+      STONE_HOE: 12.5
+
+      GOLDEN_SWORD: 150
+      GOLDEN_PICKAXE: 175
+      GOLDEN_AXE: 175
+      GOLDEN_SHOVEL: 75
+      GOLDEN_HOE: 100
+
+      IRON_SWORD: 250
+      IRON_PICKAXE: 350
+      IRON_AXE: 350
+      IRON_SHOVEL: 150
+      IRON_HOE: 175
+
+      DIAMOND_SWORD: 4000
+      DIAMOND_PICKAXE: 6000
+      DIAMOND_AXE: 6000
+      DIAMOND_SHOVEL: 3000
+      DIAMOND_HOE: 3000
+
+      NETHERITE_SWORD: 20000
+      NETHERITE_PICKAXE: 22500
+      NETHERITE_AXE: 22500
+      NETHERITE_SHOVEL: 17500
+      NETHERITE_HOE: 17500
+
+      LEATHER_HORSE_ARMOR: 250
+      IRON_HORSE_ARMOR: 750
+      GOLDEN_HORSE_ARMOR: 1250
+      DIAMOND_HORSE_ARMOR: 5000
+      SADDLE: 500
+      WOLF_ARMOR: 750
+      TOTEM_OF_UNDYING: 5000
+      NAUTILUS_SHELL: 500
+
+      BOW: 75
+      CROSSBOW: 125
+      TRIDENT: 7500
+      MACE: 250000
+      HEAVY_CORE: 250000
+      SHIELD: 100
+      ELYTRA: 5000000
+      TURTLE_HELMET: 750
+      FLINT_AND_STEEL: 50
+      FISHING_ROD: 50
+      SHEARS: 50
+      COMPASS: 50
+      CLOCK: 75
+      SPYGLASS: 250
+      BRUSH: 50
+      CARROT_ON_A_STICK: 75
+      WARPED_FUNGUS_ON_A_STICK: 75
+
+      WOODEN_SPEAR: 50
+      STONE_SPEAR: 100
+      COPPER_SPEAR: 250
+      IRON_SPEAR: 500
+      GOLDEN_SPEAR: 750
+      DIAMOND_SPEAR: 2500
+      NETHERITE_SPEAR: 20000
+
+      OMINOUS_TRIAL_KEY: 5000
+      TRIAL_KEY: 1000
+      WIND_CHARGE: 15
+
+  fish:
+    display-name: 'Fish'
+    color: '&#55C8FF'
+    noun: 'fish'
+    icon: BUCKET_OF_SALMON
+    menu-slot: 14
+    items:
+      ITEM: 0
+
+  books:
+    display-name: 'Enchanted Books'
+    color: '&#FF00F8'
+    noun: 'books'
+    icon: ENCHANTED_BOOK
+    menu-slot: 15
+    items:
+      ENCHANTED_BOOK: 1250
+      BOOK: 1000
+      BOOK_WITH_QUILL: 1250
+      ANVIL: 1550
+
+  potions:
+    display-name: 'Potions'
+    color: '&d'
+    noun: 'potions'
+    icon: BREWING_STAND
+    menu-slot: 16
+    items:
+      POTION: 500
+      SPLASH_POTION: 500
+      LINGERING_POTION: 750
+
+  blocks:
+    display-name: 'Blocks'
+    color: '&#AEADAD'
+    noun: 'blocks'
+    icon: BRICKS
+    menu-slot: 17
+    items:
+      ITEM: 0
+
+
+# =====================================================================
+#  Automatic pricing
+# =====================================================================
+
+auto-pricing:
+
+  enabled: true
+
+  default-price: 2.5
+
+  default-category: natural
+
+  never-sell:
+    - 'NOTHING'
+
+  rules:
+    - contains: ['smithing template']
+      price: 1000
+      category: armor
+    - contains: ['wool', 'banner', 'bed']
+      price: 1.5
+      category: blocks
+    - contains: ['coral', 'candle']
+      price: 1.5
+      category: natural
+    - contains: ['concrete', 'terracotta', 'glass', 'sapling', 'seeds', 'boat', 'sign', 'door', 'fence', 'stairs', 'slab', 'carpet', 'dye']
+      price: 1
+      category: blocks

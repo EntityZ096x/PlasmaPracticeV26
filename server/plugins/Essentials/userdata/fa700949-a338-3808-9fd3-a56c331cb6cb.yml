@@ -1,0 +1,39 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 145.140.28.90
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 1794990818343
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1796813979819
+  login: 1796812420216
+money: '4900.000'
+last-account-name: '234565432'
+lastlocation:
+  world: 7b9c097a-ad9d-4d26-a7b2-881d0b9555ed
+  world-name: KitPvP
+  x: 0.5
+  y: 150.0
+  z: 15.5
+  yaw: -154.49996948242188
+  pitch: 32.84998321533203
+logoutlocation:
+  world: 7b9c097a-ad9d-4d26-a7b2-881d0b9555ed
+  world-name: KitPvP
+  x: 0.5
+  y: 150.0
+  z: 15.5
+  yaw: 175.95001220703125
+  pitch: 2.8499999046325684

@@ -1,0 +1,6 @@
+every 3 ticks:
+    loop all entities:
+        if loop-entity's y coordinate < -68:
+            set {_loc} to loop-entity's location
+            set y coordinate of {_loc} to -68
+            teleport loop-entity to {_loc}

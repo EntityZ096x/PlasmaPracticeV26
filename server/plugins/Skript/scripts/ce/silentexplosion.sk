@@ -1,0 +1,45 @@
+import:
+    com.comphenix.protocol.ProtocolLibrary
+    com.comphenix.protocol.PacketType
+    com.comphenix.protocol.events.PacketListener
+    com.comphenix.protocol.events.ListeningWhitelist
+    com.comphenix.protocol.events.ListenerPriority
+    ch.njol.skript.Skript
+
+on load:
+    set {_manager} to ProtocolLibrary.getProtocolManager()
+    set {_plugin} to Skript.getInstance()
+    set {_type} to PacketType.Play.Server.EXPLOSION
+
+    set {_sending} to ListeningWhitelist.newBuilder().priority(ListenerPriority.NORMAL).types({_type}).build()
+    set {_receiving} to ListeningWhitelist.EMPTY_WHITELIST
+
+    create new section with {_proxy}, {_event} stored in {_functions::onPacketSending}:
+        if {-silent_explosion} is set:
+            {_event}.setCancelled(true)
+
+    create new section with {_proxy}, {_event} stored in {_functions::onPacketReceiving}:
+        stop
+
+    create new section with {_proxy} stored in {_functions::getSendingWhitelist}:
+        return {_sending}
+
+    create new section with {_proxy} stored in {_functions::getReceivingWhitelist}:
+        return {_receiving}
+
+    create new section with {_proxy} stored in {_functions::getPlugin}:
+        return {_plugin}
+
+    set {-explosion_listener} to new proxy instance of PacketListener using {_functions::*}
+    {_manager}.addPacketListener({-explosion_listener})
+
+on unload:
+    if {-explosion_listener} is set:
+        ProtocolLibrary.getProtocolManager().removePacketListener({-explosion_listener})
+
+# Custom Skript Effect Registration
+effect create [a] silent explosion (with|of) force %number% at %location%:
+    trigger:
+        set {-silent_explosion} to true
+        create an explosion of force expr-1 at expr-2
+        delete {-silent_explosion}

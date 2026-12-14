@@ -1,0 +1,13 @@
+on join:
+    wait 1 second
+    send "&e[!] Would you like to install our resource pack? this only takes a few seconds and will allow you to see our cool custom items!"
+    send "&eUse /resourcepack to install!"
+    send "&7You can ignore this if you already have this installed."
+    ResourcePack(player)
+
+command /resourcepack:
+    trigger:
+        ResourcePack(player)
+
+function ResourcePack(p: player):
+    send the resource pack from "https://download.mc-packs.net/pack/12f67b158199b2767026dd64697109e944bbdb5b.zip" with hash "12f67b158199b2767026dd64697109e944bbdb5b" to {_p}

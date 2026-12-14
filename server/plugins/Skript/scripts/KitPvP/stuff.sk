@@ -1,0 +1,192 @@
+on enter of region named "kitpvp_arena":
+    if {debug.%player%} is true:
+        stop
+    if {KitPvP::kit::%player%} is not set:
+        set {KitPvP::kit::%player%} to "Default"
+    KitPvPghostblockify(player)
+    set player's food level to 10
+    set player's saturation to 10
+    set player's health to 10
+    execute console command "/kit load %{KitPvP::kit::%player%}% %player%"
+    set {KitPvP::invincibility::%player%} to true
+    set player's hotbar slot to 0
+    wait 5 seconds
+    delete {KitPvP::invincibility::%player%}
+
+on damage:
+    if {KitPvP::invincibility::%victim%} is set:
+        delete {KitPvP::invincibility::%victim%}
+        cancel event
+
+on exit of region named "kitpvp_arena":
+    if {debug.%player%} is true:
+        stop
+    if {AllowExitOfAreas::%player%} is true:
+        delete {AllowExitOfAreas::%player%}
+        stop
+    delete {KitPvP::invincibility::%player%}
+    cancel event
+
+on damage:
+    if {debug.%attacker%} is true:
+        stop
+    if attacker is a player:
+        if region "kitpvp_spawn" in world of attacker contains attacker:
+            cancel event
+    if victim is a player:
+        if region "kitpvp_spawn" in world of victim contains victim:
+            cancel event
+
+on enter of region named "kitpvp_spawn":
+    if {debug.%player%} is true:
+        stop
+    clear player's inventory
+    set slot 4 of player's inventory to a netherite sword named "&d&lSelect Kit"
+
+on death:
+    attacker is not victim
+    if region "kitpvp_arena" in world of victim contains victim:
+        if attacker is set:
+            add 1 to {KitPvP::killstreak::%attacker%}
+            send "<gradient:#F54927:#FFD900>&lKitPvP</gradient> &r&8»&r <#ff0000>KILL! Your current killstreak: %{KitPvP::killstreak::%attacker%}%" to attacker
+            send "<gradient:#F54927:#FFD900>&lKitPvP</gradient> &r&8»&r <#ff0000>You've been killed by %attacker%" to victim
+
+            execute console command "/kit load %{KitPvP::kit::%attacker%}% %attacker%"
+
+            set attacker's food level to 10
+            set attacker's saturation to 10
+            set attacker's health to 10
+            
+            set {KitPvP::killstreak::%victim%} to 0
+        clear drops 
+        force victim to respawn
+
+        add "consider uninstalling" to {_deathMessages::*}
+        add "the end" to {_deathMessages::*}
+        add "how did u even win the sperm race vro" to {_deathMessages::*}
+        add "holy shit that sucked" to {_deathMessages::*}
+        add "Skill issue." to {_deathMessages::*}
+        add "git gud" to {_deathMessages::*}
+        add "stage 4 terminal skill issue" to {_deathMessages::*}
+        add "my grandma better than u" to {_deathMessages::*}
+        add "MUHHAHAHA" to {_deathMessages::*}
+        add "ur trashhhh" to {_deathMessages::*}
+        add "min aura" to {_deathMessages::*}
+        add "NPC type shi" to {_deathMessages::*}
+        add "free elo" to {_deathMessages::*}
+        add "maybe try smth else?" to {_deathMessages::*}
+        add "even the bots fight better" to {_deathMessages::*}
+        add "cooked." to {_deathMessages::*}
+        add "consider uninstalling" to {_deathMessages::*}
+        add "[ᴘʀᴏɢʀᴇss ᴅᴇᴛᴇᴄᴛᴇᴅ, ɪɴɪᴛɪᴀʟɪᴢɪɴɢ ᴘʀᴏᴛᴏᴄᴏʟ: ꜰᴜᴄᴋ ʏᴏᴜ]" to {_deathMessages::*}
+        add "ur ahh" to {_deathMessages::*}
+        add "death speedrun any%%" to {_deathMessages::*}
+        add "ur pc deserves better" to {_deathMessages::*}
+        add "LT6" to {_deathMessages::*}
+        add "nigger" to {_deathMessages::*}
+        add "sniped" to {_deathMessages::*}
+        add "ts not tuff" to {_deathMessages::*}
+        add "zero game sense" to {_deathMessages::*}
+        add "top 5 dumbest moments" to {_deathMessages::*}
+        add "that's enough Minecraft for today" to {_deathMessages::*}
+        add "bro had one job" to {_deathMessages::*}
+        add "bro had job one" to {_deathMessages::*}
+        add "bro one had job" to {_deathMessages::*}
+        add "bro one job had" to {_deathMessages::*}
+        add "bro job had one" to {_deathMessages::*}
+        add "bro job one had" to {_deathMessages::*}
+        add "had bro one job" to {_deathMessages::*}
+        add "had bro job one" to {_deathMessages::*}
+        add "had one bro job" to {_deathMessages::*}
+        add "had one job bro" to {_deathMessages::*}
+        add "had job bro one" to {_deathMessages::*}
+        add "had job one bro" to {_deathMessages::*}
+        add "one bro had job" to {_deathMessages::*}
+        add "one bro job had" to {_deathMessages::*}
+        add "one had bro job" to {_deathMessages::*}
+        add "one had job bro" to {_deathMessages::*}
+        add "one job bro had" to {_deathMessages::*}
+        add "one job had bro" to {_deathMessages::*}
+        add "job bro had one" to {_deathMessages::*}
+        add "job bro one had" to {_deathMessages::*}
+        add "job had bro one" to {_deathMessages::*}
+        add "job had one bro" to {_deathMessages::*}
+        add "job one bro had" to {_deathMessages::*}
+        add "job one had bro" to {_deathMessages::*}
+        add "bro had to do a hand job" to {_deathMessages::*}
+        
+        set {_deathMessage} to random element out of {_deathMessages::*}
+        send title "<#ff0000>&lYOU DIED!" with subtitle "&r&f%{_deathMessage}%" to victim
+
+function openKitSelectionKitPvP(p: player, t: text):
+    set {_title} to "          &8» <gradient:#F54927:#FFD900>&lSelect Kit</gradient> &8«"
+    if {_t} is "layout":
+        set {_title} to "         &8» <gradient:#F54927:#FFD900>&lEdit Layout</gradient> &8«"
+    set {_gui} to chest inventory with 4 rows named {_title}
+
+    loop 54 times:
+        set slot (loop-number - 1) of {_gui} to gray stained glass pane named ""
+
+    set slot 11 of {_gui} to mace named "<gradient:#F54927:#FFD900>&lMace"
+    set slot 12 of {_gui} to end crystal named "<gradient:#F54927:#FFD900>&lCrystal"
+    set slot 13 of {_gui} to netherite sword named "<gradient:#F54927:#FFD900>&lDefault"
+    set slot 14 of {_gui} to redstone named "<gradient:#F54927:#FFD900>&lTrapper"
+    set slot 15 of {_gui} to minecart with tnt named "<gradient:#F54927:#FFD900>&lXBowCart"
+    set slot 20 of {_gui} to splash potion of healing named "<gradient:#F54927:#FFD900>&lUltraNoDebuff"
+    set slot 21 of {_gui} to mace with item model "heavy_mace" named "<gradient:#F54927:#FFD900>&lDueloMacestro"
+    set slot 22 of {_gui} to shears with item model "sniper_rifle" named "<gradient:#F54927:#FFD900>&lSniper"
+
+    loop 54 times:
+        if slot (loop-number - 1) of {_gui} is not a gray stained glass pane named "":
+            if {_t} is "select":
+                set lore of slot (loop-number - 1) of {_gui} to "&7Left-Click to select this kit.", "&7Right-Click to edit layout"
+            else:
+                set lore of slot (loop-number - 1) of {_gui} to "&7Click to edit layout"
+
+    open {_gui} to {_p}
+
+on right click:
+    if player's tool is netherite sword:
+        if name of player's tool is "&d&lSelect Kit":
+            cancel event
+            openKitSelectionKitPvP(player, "select")
+
+on inventory click:
+    if name of player's current inventory is "          &8» <gradient:#F54927:#FFD900>&lSelect Kit</gradient> &8«":
+        cancel event
+        if click type is left mouse button:
+            if {KitPvP::enabledkitslots::*} contains clicked slot:
+                set {KitPvP::kit::%player%} to uncolored event-item's name
+                send "<gradient:#F54927:#FFD900>&lKitPvP</gradient> &r&8»&r &aSelected the kit &e%uncolored event-item's name%&a!"
+                close player's inventory
+        if click type is right mouse button:
+            if {KitPvP::enabledkitslots::*} contains clicked slot:
+                execute player command "/kit layout edit %uncolored event-item's name%"
+    if name of event-inventory is "         &8» <gradient:#F54927:#FFD900>&lEdit Layout</gradient> &8«":
+        cancel event
+        if {KitPvP::enabledkitslots::*} contains clicked slot:
+            execute player command "/kit layout edit %uncolored event-item's name%"
+    
+
+on load:
+    delete {KitPvP::enabledkitslots::*}
+    add 11 to {KitPvP::enabledkitslots::*}
+    add 12 to {KitPvP::enabledkitslots::*}
+    add 13 to {KitPvP::enabledkitslots::*}
+    add 14 to {KitPvP::enabledkitslots::*}
+    add 15 to {KitPvP::enabledkitslots::*}
+    add 20 to {KitPvP::enabledkitslots::*}
+    add 21 to {KitPvP::enabledkitslots::*}
+    add 22 to {KitPvP::enabledkitslots::*}
+
+on right click:
+    if player's world's name is not "KitPvP":
+        stop
+    if player is sneaking:
+        stop
+    if clicked block is a smithing table:
+        execute player command "/kitarmortrim"
+        cancel event
+    if clicked block is a shulker box:
+        openKitSelectionKitPvP(player, "layout")
+        cancel event

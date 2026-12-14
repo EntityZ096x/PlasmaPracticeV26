@@ -1,0 +1,2 @@
+function PlayerPathfind_move(npc: living entity, loc: location):
+    push {_npc} towards {_loc} at speed 0.1

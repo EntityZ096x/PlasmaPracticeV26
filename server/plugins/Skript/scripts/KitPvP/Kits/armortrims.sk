@@ -1,0 +1,237 @@
+
+# ==========================================
+# KIT ARMOR TRIM
+# Skript 2.17.2 / SkBee 3.26.0
+# ==========================================
+
+command /kitarmortrim:
+    trigger:
+        OpenMainArmorTrimGUI(player)
+
+function OpenMainArmorTrimGUI(p: player):
+    set {_gui} to chest inventory with 3 rows named "&8Armor Trim Manager"
+    loop 27 times:
+        set slot (loop-number - 1) of {_gui} to gray stained glass pane named ""
+
+    set slot 10 of {_gui} to netherite helmet named "&e&lHelmet" with lore "&7Left click - &aPick a armor trim", "&7Right click - <#ff0000>Reset armor trim" with enchantment glint
+    set slot 11 of {_gui} to netherite chestplate named "&e&lChestplate" with lore "&7Left click - &aPick a armor trim", "&7Right click - <#ff0000>Reset armor trim" with enchantment glint
+    set slot 12 of {_gui} to netherite leggings named "&e&lLeggings" with lore "&7Left click - &aPick a armor trim", "&7Right click - <#ff0000>Reset armor trim" with enchantment glint
+    set slot 13 of {_gui} to netherite boots named "&e&lBoots" with lore "&7Left click - &aPick a armor trim", "&7Right click - <#ff0000>Reset armor trim" with enchantment glint
+    if {KitArmortrim::%{_p}%::helmet} is set:
+        set armor trim of slot 10 of {_gui} to {KitArmortrim::%{_p}%::helmet}
+    if {KitArmortrim::%{_p}%::chestplate} is set:
+        set armor trim of slot 11 of {_gui} to {KitArmortrim::%{_p}%::chestplate}
+    if {KitArmortrim::%{_p}%::leggings} is set:
+        set armor trim of slot 12 of {_gui} to {KitArmortrim::%{_p}%::leggings}
+    if {KitArmortrim::%{_p}%::boots} is set:
+        set armor trim of slot 13 of {_gui} to {KitArmortrim::%{_p}%::boots}
+
+    set slot 15 of {_gui} to lime shulker box named "&a&lSave All Trims" with lore "&7Save trims from your equipped armor."
+    set slot 16 of {_gui} to barrier named "<#ff0000>&lClear Saved Trims" with lore "&7Delete all saved trim data."
+
+    open {_gui} to {_p}
+
+
+# ==========================================
+# TEMPLATE GUI
+# ==========================================
+
+function openTrimPatterns(p: player):
+    set {_gui} to chest inventory with 5 rows named "&8Select Trim Template"
+
+    loop 45 times:
+        set slot (loop-number - 1) of {_gui} to gray stained glass pane named " "
+
+    set slot 10 of {_gui} to sentry armor trim smithing template named "&eSentry"
+    set slot 11 of {_gui} to vex armor trim smithing template named "&eVex"
+    set slot 12 of {_gui} to wild armor trim smithing template named "&eWild"
+    set slot 13 of {_gui} to coast armor trim smithing template named "&eCoast"
+    set slot 14 of {_gui} to ward armor trim smithing template named "&eWard"
+    set slot 15 of {_gui} to silence armor trim smithing template named "&eSilence"
+
+    set slot 19 of {_gui} to wayfinder armor trim smithing template named "&eWayfinder"
+    set slot 20 of {_gui} to raiser armor trim smithing template named "&eRaiser"
+    set slot 21 of {_gui} to shaper armor trim smithing template named "&eShaper"
+    set slot 22 of {_gui} to host armor trim smithing template named "&eHost"
+    set slot 23 of {_gui} to dune armor trim smithing template named "&eDune"
+    set slot 24 of {_gui} to tide armor trim smithing template named "&eTide"
+
+    set slot 28 of {_gui} to snout armor trim smithing template named "&eSnout"
+    set slot 29 of {_gui} to rib armor trim smithing template named "&eRib"
+    set slot 30 of {_gui} to eye armor trim smithing template named "&eEye"
+    set slot 31 of {_gui} to spire armor trim smithing template named "&eSpire"
+    set slot 32 of {_gui} to flow armor trim smithing template named "&eFlow"
+    set slot 33 of {_gui} to bolt armor trim smithing template named "&eBolt"
+
+    set slot 44 of {_gui} to barrier named "&cBack"
+
+    open {_gui} to {_p}
+
+
+# ==========================================
+# MATERIAL GUI
+# ==========================================
+
+function openTrimMaterials(p: player):
+    set {_gui} to chest inventory with 5 rows named "&8Select Trim Material"
+
+    loop 45 times:
+        set slot (loop-number - 1) of {_gui} to gray stained glass pane named " "
+
+    set slot 12 of {_gui} to redstone named "<#ff0000>Redstone"
+    set slot 13 of {_gui} to copper ingot named "&6Copper"
+    set slot 14 of {_gui} to gold ingot named "&eGold"
+
+    set slot 21 of {_gui} to lapis lazuli named "&9Lapis Lazuli"
+    set slot 22 of {_gui} to netherite ingot named "&8Netherite"
+    set slot 23 of {_gui} to amethyst shard named "&dAmethyst"
+
+    set slot 30 of {_gui} to emerald named "&aEmerald"
+    set slot 31 of {_gui} to diamond named "&bDiamond"
+    set slot 32 of {_gui} to quartz named "&fQuartz"
+
+    set slot 44 of {_gui} to barrier named "&cBack"
+
+    open {_gui} to {_p}
+
+
+# ==========================================
+# INVENTORY CLICK EVENTS
+# ==========================================
+
+on inventory click:
+    if name of event-inventory is "&8Armor Trim Manager":
+        if clicked slot is a gray stained glass pane:
+            stop
+        cancel event
+        if clicked slot is 15:
+            set {_h} to slot 10 of event-inventory
+            set {_c} to slot 11 of event-inventory
+            set {_l} to slot 12 of event-inventory
+            set {_b} to slot 13 of event-inventory
+
+            delete {KitArmortrim::%player%::helmet}
+            delete {KitArmortrim::%player%::chestplate}
+            delete {KitArmortrim::%player%::leggings}
+            delete {KitArmortrim::%player%::boots}
+
+            if {_h} is not air:
+                if armor trim of {_h} is set:
+                    set {KitArmortrim::%player%::helmet} to armor trim of {_h}
+            if {_c} is not air:
+                if armor trim of {_c} is set:
+                    set {KitArmortrim::%player%::chestplate} to armor trim of {_c}
+            if {_l} is not air:
+                if armor trim of {_l} is set:
+                    set {KitArmortrim::%player%::leggings} to armor trim of {_l}
+            if {_b} is not air:
+                if armor trim of {_b} is set:
+                    set {KitArmortrim::%player%::boots} to armor trim of {_b}
+
+            send "&aYour armor trims have been saved!"
+            close player's inventory
+            stop
+
+        if clicked slot is 16:
+            delete {KitArmortrim::%player%::helmet}
+            delete {KitArmortrim::%player%::chestplate}
+            delete {KitArmortrim::%player%::leggings}
+            delete {KitArmortrim::%player%::boots}
+            send "&cYour saved armor trims have been cleared!"
+            OpenMainArmorTrimGUI(player)
+            stop
+
+        if clicked slot is 10 or 11 or 12 or 13:
+            if click type is left mouse button:
+                if clicked slot is 10:
+                    set {KitArmortrim::%player%::editing} to "helmet"
+                else if clicked slot is 11:
+                    set {KitArmortrim::%player%::editing} to "chestplate"
+                else if clicked slot is 12:
+                    set {KitArmortrim::%player%::editing} to "leggings"
+                else if clicked slot is 13:
+                    set {KitArmortrim::%player%::editing} to "boots"
+
+                openTrimPatterns(player)
+                stop
+
+            else if click type is right mouse button:
+                if clicked slot is 10:
+                    delete {KitArmortrim::%player%::helmet}
+                else if clicked slot is 11:
+                    delete {KitArmortrim::%player%::chestplate}
+                else if clicked slot is 12:
+                    delete {KitArmortrim::%player%::leggings}
+                else if clicked slot is 13:
+                    delete {KitArmortrim::%player%::boots}
+
+                send "&cArmor trim reset!"
+                OpenMainArmorTrimGUI(player)
+                stop
+
+
+    # ======================================
+    # TEMPLATE SELECTION
+    # ======================================
+
+    else if name of event-inventory is "&8Select Trim Template":
+        cancel event
+        if clicked slot is a gray stained glass pane:
+            stop
+        
+        set {_pattern} to ""
+
+        set {_pattern} to "%clicked slot's name%_pattern"
+        set {_pattern} to uncolored {_pattern}
+        set {_pattern} to lowercase {_pattern}
+
+        if clicked slot is 44:
+            OpenMainArmorTrimGUI(player)
+            stop
+
+        set {KitArmortrim::%player%::selectedpattern} to {_pattern}
+        openTrimMaterials(player)
+
+
+    # ======================================
+    # MATERIAL SELECTION
+    # ======================================
+
+    else if name of event-inventory is "&8Select Trim Material":
+        if clicked slot is a gray stained glass pane:
+            stop
+        cancel event
+
+        set {_material} to "%clicked slot's name%_material"
+        set {_material} to uncolored {_material}
+        set {_material} to lowercase {_material}
+
+        if clicked slot is 44:
+            openTrimPatterns(player)
+            stop
+
+        if {_material} is not "":
+            set {_pattern} to {KitArmortrim::%player%::selectedpattern} parsed as trim pattern
+            set {_material} to {_material} parsed as trim material
+            set {_trim} to armor trim using {_material} with {_pattern}
+
+            if {KitArmortrim::%player%::editing} is "helmet":
+                set {KitArmortrim::%player%::helmet} to {_trim}
+            if {KitArmortrim::%player%::editing} is "chestplate":
+                set {KitArmortrim::%player%::chestplate} to {_trim}
+            else if {KitArmortrim::%player%::editing} is "leggings":
+                set {KitArmortrim::%player%::leggings} to {_trim}
+            else if {KitArmortrim::%player%::editing} is "boots":
+                set {KitArmortrim::%player%::boots} to {_trim}
+
+            send "&aArmor trim selected!"
+            OpenMainArmorTrimGUI(player)
+
+
+# ==========================================
+# CLEANUP
+# ==========================================
+
+on quit:
+    delete {KitArmortrim::%player%::editing}
+    delete {KitArmortrim::%player%::selectedpattern}

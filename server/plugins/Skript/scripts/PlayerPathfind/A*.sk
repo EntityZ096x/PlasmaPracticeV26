@@ -1,0 +1,369 @@
+options:
+    diagonal-pathfind: false
+    max-nodes: 25000
+    max-nodes-per-tick: 200
+    debug: true
+    crawl-score-multiplier: 2
+    mine-score-multiplier: 1.5
+    ground-score-multiplier: 0.5
+    grounder-score-multiplier: 0.75
+
+function PlayerPathfind_Astar_NodeCost(loc: location, aboveIsOpen: boolean) :: number:
+    set {_world} to world of {_loc}
+    set {_x} to x-coordinate of {_loc}
+    set {_y} to y-coordinate of {_loc}
+    set {_z} to z-coordinate of {_loc}
+    set {_groundLoc} to location({_x}, {_y} - 1, {_z}, {_world})
+    set {_grounderLoc} to location({_x}, {_y} - 2, {_z}, {_world})
+    set {_headLoc} to location({_x}, {_y} + 1, {_z}, {_world})
+    set {_cost} to 1
+    set {_groundBlock} to block at {_groundLoc}
+    set {_grounderBlock} to block at {_grounderLoc}
+    set {_nodeBlock} to block at {_loc}
+    set {_headBlock} to block at {_headLoc}
+    if {_groundBlock} is solid:
+        if {_nodeBlock} is not solid:
+            set {_cost} to {_cost} * {@ground-score-multiplier}
+    else:
+        if {_grounderBlock} is solid:
+            set {_cost} to {_cost} * {@grounder-score-multiplier}
+    if {_nodeBlock} is solid:
+        set {_cost} to {_cost} * {@mine-score-multiplier}
+    if {_headBlock} is solid:
+        if {_aboveIsOpen} is false:
+            set {_cost} to {_cost} * {@crawl-score-multiplier}
+    return {_cost}
+
+
+
+function PlayerPathfind_Astar(npc: living entity, target: location, weight: number):
+    set {_uuid} to "%uuid of {_npc}%"
+    set {_startTime} to now
+    add 1 to {PlayerPathfind::%{_uuid}%::token}
+    set {_token} to {PlayerPathfind::%{_uuid}%::token}
+    delete {PlayerPathfind::%{_uuid}%::route::waypoints::*}
+    set {PlayerPathfind::%{_uuid}%::route::status} to "calculating"
+
+    if {@debug} is true:
+        send "[A*] Started pathfinding for %{_uuid}%." to console
+
+    if {_npc} is not alive:
+        set {PlayerPathfind::%{_uuid}%::route::status} to "failed"
+        stop
+
+    if world of {_npc} is not world of {_target}:
+        set {PlayerPathfind::%{_uuid}%::route::status} to "failed"
+        stop
+
+    if {_weight} < 0:
+        set {_weight} to 0
+
+    set {_tickLimit} to {@max-nodes-per-tick}
+    if {_tickLimit} < 1:
+        set {_tickLimit} to 1
+
+    set {_world} to world of {_npc}
+    set {_startX} to floor(x-coordinate of location of {_npc})
+    set {_startY} to floor(y-coordinate of location of {_npc})
+    set {_startZ} to floor(z-coordinate of location of {_npc})
+    set {_goalX} to floor(x-coordinate of {_target})
+    set {_goalY} to floor(y-coordinate of {_target})
+    set {_goalZ} to floor(z-coordinate of {_target})
+
+    set {_startKey} to "%{_startX}%|%{_startY}%|%{_startZ}%"
+    set {_goalKey} to "%{_goalX}%|%{_goalY}%|%{_goalZ}%"
+
+    # Node data
+    set {_g::%{_startKey}%} to 0
+    set {_parent::%{_startKey}%} to ""
+    set {_nodeX::%{_startKey}%} to {_startX}
+    set {_nodeY::%{_startKey}%} to {_startY}
+    set {_nodeZ::%{_startKey}%} to {_startZ}
+    set {_inOpen::%{_startKey}%} to true
+
+    # Binary min-heap
+    set {_heapSize} to 1
+    set {_heapKey::1} to {_startKey}
+    set {_heapG::1} to 0
+    set {_heapIndex::%{_startKey}%} to 1
+
+    set {_dx} to {_goalX} - {_startX}
+    set {_dy} to {_goalY} - {_startY}
+    set {_dz} to {_goalZ} - {_startZ}
+
+    if {@diagonal-pathfind} is true:
+        set {_startH} to sqrt(({_dx} * {_dx}) + ({_dy} * {_dy}) + ({_dz} * {_dz}))
+    else:
+        set {_startH} to abs({_dx}) + abs({_dy}) + abs({_dz})
+
+    set {_heapF::1} to {_startH} * 0.25 * {_weight}
+
+    set {_nodesProcessed} to 0
+    set {_nodesThisTick} to 0
+    set {_found} to false
+    set {_outOfNodes} to false
+
+    if {@diagonal-pathfind} is true:
+        set {_moveCount} to 27
+    else:
+        set {_moveX::1} to 1
+        set {_moveY::1} to 0
+        set {_moveZ::1} to 0
+        set {_moveX::2} to -1
+        set {_moveY::2} to 0
+        set {_moveZ::2} to 0
+        set {_moveX::3} to 0
+        set {_moveY::3} to 1
+        set {_moveZ::3} to 0
+        set {_moveX::4} to 0
+        set {_moveY::4} to -1
+        set {_moveZ::4} to 0
+        set {_moveX::5} to 0
+        set {_moveY::5} to 0
+        set {_moveZ::5} to 1
+        set {_moveX::6} to 0
+        set {_moveY::6} to 0
+        set {_moveZ::6} to -1
+        set {_moveCount} to 6
+
+    while {_heapSize} > 0:
+        if {PlayerPathfind::%{_uuid}%::token} is not {_token}:
+            stop
+
+        # Pop minimum F node
+        set {_currentKey} to {_heapKey::1}
+        set {_poppedG} to {_heapG::1}
+        delete {_heapIndex::%{_currentKey}%}
+
+        set {_lastF} to {_heapF::%{_heapSize}%}
+        set {_lastKey} to {_heapKey::%{_heapSize}%}
+        set {_lastG} to {_heapG::%{_heapSize}%}
+
+        delete {_heapF::%{_heapSize}%}
+        delete {_heapKey::%{_heapSize}%}
+        delete {_heapG::%{_heapSize}%}
+        remove 1 from {_heapSize}
+
+        if {_heapSize} > 0:
+            set {_heapIndex} to 1
+
+            while 1 = 1:
+                set {_left} to {_heapIndex} * 2
+                set {_right} to {_left} + 1
+
+                if {_left} > {_heapSize}:
+                    stop loop
+
+                set {_smallest} to {_left}
+
+                if {_right} <= {_heapSize}:
+                    if {_heapF::%{_right}%} < {_heapF::%{_left}%}:
+                        set {_smallest} to {_right}
+
+                if {_lastF} <= {_heapF::%{_smallest}%}:
+                    stop loop
+
+                set {_childKey} to {_heapKey::%{_smallest}%}
+                set {_heapF::%{_heapIndex}%} to {_heapF::%{_smallest}%}
+                set {_heapKey::%{_heapIndex}%} to {_childKey}
+                set {_heapG::%{_heapIndex}%} to {_heapG::%{_smallest}%}
+                set {_heapIndex::%{_childKey}%} to {_heapIndex}
+                set {_heapIndex} to {_smallest}
+
+            set {_heapF::%{_heapIndex}%} to {_lastF}
+            set {_heapKey::%{_heapIndex}%} to {_lastKey}
+            set {_heapG::%{_heapIndex}%} to {_lastG}
+            set {_heapIndex::%{_lastKey}%} to {_heapIndex}
+
+        # Process popped node
+        if {_poppedG} is {_g::%{_currentKey}%}:
+            delete {_inOpen::%{_currentKey}%}
+            set {_closed::%{_currentKey}%} to true
+            add 1 to {_nodesProcessed}
+            add 1 to {_nodesThisTick}
+
+            if {_currentKey} is {_goalKey}:
+                set {_found} to true
+                stop loop
+
+            if {_nodesProcessed} >= {@max-nodes}:
+                set {_outOfNodes} to true
+                stop loop
+
+            set {_currentX} to {_nodeX::%{_currentKey}%}
+            set {_currentY} to {_nodeY::%{_currentKey}%}
+            set {_currentZ} to {_nodeZ::%{_currentKey}%}
+
+            loop {_moveCount} times:
+                if {@diagonal-pathfind} is true:
+                    set {_moveIndex} to loop-number - 1
+                    set {_dx} to mod({_moveIndex}, 3) - 1
+                    set {_dy} to mod(floor({_moveIndex} / 3), 3) - 1
+                    set {_dz} to floor({_moveIndex} / 9) - 1
+
+                    if {_dx} is 0:
+                        if {_dy} is 0:
+                            if {_dz} is 0:
+                                continue
+                else:
+                    set {_dx} to {_moveX::%loop-number%}
+                    set {_dy} to {_moveY::%loop-number%}
+                    set {_dz} to {_moveZ::%loop-number%}
+
+                set {_nx} to {_currentX} + {_dx}
+                set {_ny} to {_currentY} + {_dy}
+                set {_nz} to {_currentZ} + {_dz}
+                set {_neighborKey} to "%{_nx}%|%{_ny}%|%{_nz}%"
+
+                if {_closed::%{_neighborKey}%} is not true:
+                    set {_neighborLoc} to location({_nx}, {_ny}, {_nz}, {_world})
+
+                    # Check whether the node above is already open
+                    set {_headY} to {_ny} + 1
+                    set {_headKey} to "%{_nx}%|%{_headY}%|%{_nz}%"
+                    set {_aboveIsOpen} to false
+
+                    if {_inOpen::%{_headKey}%} is true:
+                        set {_aboveIsOpen} to true
+
+                    # Cache node costs
+                    set {_costCacheKey} to "%{_neighborKey}%|%{_aboveIsOpen}%"
+
+                    if {_nodeCost::%{_costCacheKey}%} is set:
+                        set {_neighborCost} to {_nodeCost::%{_costCacheKey}%}
+                    else:
+                        set {_neighborCost} to PlayerPathfind_Astar_NodeCost({_neighborLoc}, {_aboveIsOpen})
+                        set {_nodeCost::%{_costCacheKey}%} to {_neighborCost}
+
+                    if {@diagonal-pathfind} is true:
+                        set {_moveDistance} to sqrt(({_dx} * {_dx}) + ({_dy} * {_dy}) + ({_dz} * {_dz}))
+                    else:
+                        set {_moveDistance} to 1
+
+                    set {_tentativeG} to {_g::%{_currentKey}%} + ({_moveDistance} * {_neighborCost})
+                    set {_better} to false
+
+                    if {_g::%{_neighborKey}%} is not set:
+                        set {_better} to true
+                    else if {_tentativeG} < {_g::%{_neighborKey}%}:
+                        set {_better} to true
+
+                    if {_better} is true:
+                        set {_g::%{_neighborKey}%} to {_tentativeG}
+                        set {_parent::%{_neighborKey}%} to {_currentKey}
+                        set {_nodeX::%{_neighborKey}%} to {_nx}
+                        set {_nodeY::%{_neighborKey}%} to {_ny}
+                        set {_nodeZ::%{_neighborKey}%} to {_nz}
+
+                        delete {_closed::%{_neighborKey}%}
+                        set {_inOpen::%{_neighborKey}%} to true
+
+                        # Calculate heuristic
+                        set {_hdx} to {_goalX} - {_nx}
+                        set {_hdy} to {_goalY} - {_ny}
+                        set {_hdz} to {_goalZ} - {_nz}
+
+                        if {@diagonal-pathfind} is true:
+                            set {_heuristic} to sqrt(({_hdx} * {_hdx}) + ({_hdy} * {_hdy}) + ({_hdz} * {_hdz}))
+                        else:
+                            set {_heuristic} to abs({_hdx}) + abs({_hdy}) + abs({_hdz})
+
+                        set {_newF} to {_tentativeG} + ({_heuristic} * 0.25 * {_weight})
+
+                        # Decrease-key if already in heap; otherwise insert
+                        if {_heapIndex::%{_neighborKey}%} is set:
+                            set {_heapIndex} to {_heapIndex::%{_neighborKey}%}
+
+                            while {_heapIndex} > 1:
+                                set {_heapParent} to floor({_heapIndex} / 2)
+
+                                if {_newF} >= {_heapF::%{_heapParent}%}:
+                                    stop loop
+
+                                set {_parentKey} to {_heapKey::%{_heapParent}%}
+                                set {_heapF::%{_heapIndex}%} to {_heapF::%{_heapParent}%}
+                                set {_heapKey::%{_heapIndex}%} to {_parentKey}
+                                set {_heapG::%{_heapIndex}%} to {_heapG::%{_heapParent}%}
+                                set {_heapIndex::%{_parentKey}%} to {_heapIndex}
+                                set {_heapIndex} to {_heapParent}
+
+                            set {_heapF::%{_heapIndex}%} to {_newF}
+                            set {_heapKey::%{_heapIndex}%} to {_neighborKey}
+                            set {_heapG::%{_heapIndex}%} to {_tentativeG}
+                            set {_heapIndex::%{_neighborKey}%} to {_heapIndex}
+                        else:
+                            add 1 to {_heapSize}
+                            set {_heapIndex} to {_heapSize}
+
+                            while {_heapIndex} > 1:
+                                set {_heapParent} to floor({_heapIndex} / 2)
+
+                                if {_newF} >= {_heapF::%{_heapParent}%}:
+                                    stop loop
+
+                                set {_parentKey} to {_heapKey::%{_heapParent}%}
+                                set {_heapF::%{_heapIndex}%} to {_heapF::%{_heapParent}%}
+                                set {_heapKey::%{_heapIndex}%} to {_parentKey}
+                                set {_heapG::%{_heapIndex}%} to {_heapG::%{_heapParent}%}
+                                set {_heapIndex::%{_parentKey}%} to {_heapIndex}
+                                set {_heapIndex} to {_heapParent}
+
+                            set {_heapF::%{_heapIndex}%} to {_newF}
+                            set {_heapKey::%{_heapIndex}%} to {_neighborKey}
+                            set {_heapG::%{_heapIndex}%} to {_tentativeG}
+                            set {_heapIndex::%{_neighborKey}%} to {_heapIndex}
+
+        if {_nodesThisTick} >= {_tickLimit}:
+            wait 1 tick
+            set {_nodesThisTick} to 0
+
+            if {PlayerPathfind::%{_uuid}%::token} is not {_token}:
+                stop
+
+    # Search failed
+    if {_found} is false:
+        if {_outOfNodes} is true:
+            set {PlayerPathfind::%{_uuid}%::route::status} to "out_of_nodes"
+        else:
+            set {PlayerPathfind::%{_uuid}%::route::status} to "failed"
+
+        if {@debug} is true:
+            send "[A*] Search failed for %{_uuid}% after %{_nodesProcessed}% nodes." to console
+        stop
+
+    # Reconstruct path
+    set {_traceKey} to {_goalKey}
+    set {_routeCount} to 0
+
+    while {_traceKey} is set:
+        add 1 to {_routeCount}
+
+        if {_routeCount} > {@max-nodes}:
+            set {PlayerPathfind::%{_uuid}%::route::status} to "failed"
+            stop
+
+        set {_reverseRoute::%{_routeCount}%} to location({_nodeX::%{_traceKey}%} + 0.5, {_nodeY::%{_traceKey}%} + 0.5, {_nodeZ::%{_traceKey}%} + 0.5, {_world})
+
+        if {_traceKey} is {_startKey}:
+            stop loop
+
+        set {_traceKey} to {_parent::%{_traceKey}%}
+
+    if {_traceKey} is not {_startKey}:
+        set {PlayerPathfind::%{_uuid}%::route::status} to "failed"
+        stop
+
+    if {PlayerPathfind::%{_uuid}%::token} is not {_token}:
+        stop
+
+    loop {_routeCount} times:
+        set {_index} to {_routeCount} - loop-number + 1
+        add {_reverseRoute::%{_index}%} to {PlayerPathfind::%{_uuid}%::route::waypoints::*}
+
+    set {PlayerPathfind::%{_uuid}%::route::status} to "successful"
+
+    if {@debug} is true:
+        send "[A*] Path found for %{_uuid}% with %{_nodesProcessed}% nodes." to console
+    if {@debug} is true:
+        set {_elapsed} to difference between now and {_startTime}
+        send "[A*] Search took %{_elapsed}%." to console

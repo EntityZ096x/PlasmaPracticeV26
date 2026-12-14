@@ -1,0 +1,48 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: true
+muted: false
+jailed: false
+ip-address: 77.172.157.87
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 1797265744390
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1797263120156
+  login: 1797263135150
+money: '9391732.61968750671078'
+logoutlocation:
+  world: 7b9c097a-ad9d-4d26-a7b2-881d0b9555ed
+  world-name: KitPvP
+  x: 54.531058432099854
+  y: 63.0
+  z: -26.637251835942575
+  yaw: 5.55029296875
+  pitch: 31.799999237060547
+last-account-name: EntityZ096x
+lastlocation:
+  world: 822878e0-18a8-4625-b926-77d6bfd0569f
+  world-name: ActualNewLobby
+  x: 249.69999998807907
+  y: -68.0
+  z: 249.69999998807907
+  yaw: 142.95260620117188
+  pitch: 56.40977096557617
+homes:
+  base:
+    world: 8f75a622-10bf-4cd6-89f6-26d7e796f328
+    world-name: survival
+    x: 19894.515606823952
+    y: 69.0
+    z: 15034.132275677492
+    yaw: -86.699951171875
+    pitch: -9.7500581741333

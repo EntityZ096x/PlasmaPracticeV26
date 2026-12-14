@@ -1,0 +1,31 @@
+command /test:
+    trigger:
+        if {dummy::%player%} is not set:
+            send "&cNo dummy NPC found."
+            stop
+        set {_npc} to {dummy::%player%}
+        set {_uuid} to "%uuid of {_npc}%"
+        send "&eCalculating path..."
+        PlayerPathfind_Astar({_npc}, location of player, 1.6)
+        wait 1 tick
+        while {PlayerPathfind::%{_uuid}%::route::status} is "calculating":
+            wait 1 tick
+        if {PlayerPathfind::%{_uuid}%::route::status} is "successful":
+            send "&aPath found! Drawing route."
+            set {_total} to size of {PlayerPathfind::%{_uuid}%::route::waypoints::*}
+            loop 100 times:
+                loop {PlayerPathfind::%{_uuid}%::route::waypoints::*}:
+                    set {_point} to loop-value-2
+                    set {_index} to loop-index-1
+                    set {_progress} to ({_index} - 1) / ({_total} - 1)
+                    if {_progress} <= 0.5:
+                        set {_red} to 255
+                        set {_green} to round(510 * {_progress})
+                    else:
+                        set {_red} to round(510 * (1 - {_progress}))
+                        set {_green} to 255
+                    set {_blue} to 0
+                    draw 5 of dust using dustOption(rgb({_red}, {_green}, {_blue}), 1) at {_point} with offset vector(0, 0, 0) with force
+                wait 2 ticks
+        else:
+            send "&cPathfinding failed: %{PlayerPathfind::%{_uuid}%::route::status}%"

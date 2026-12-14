@@ -1,0 +1,9 @@
+#Skonic Configuration
+
+settings:
+  debug: false
+  update-checker:
+      enabled: true
+  citizens:
+      pathfinding:
+          maximum-range: 150

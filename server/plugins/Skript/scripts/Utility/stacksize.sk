@@ -1,0 +1,6 @@
+command /stacksize <number>:
+    trigger:
+        set amount of player's tool to arg-1
+        set maximum stack size of player's tool to arg-1
+        if arg-1 > 99:
+            set maximum stack size of player's tool to 99

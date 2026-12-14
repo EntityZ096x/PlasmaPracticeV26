@@ -1,0 +1,35 @@
+on right click:
+    if string tag "ci.item" of custom nbt of event-item is "minigun":
+        cancel event
+        loop 5 times:
+            if player's inventory contains spectral arrow:
+                set item model of player's tool to "minigun"
+            else:
+                set item model of player's tool to "minigun_no_ammo"
+            if player's inventory contains spectral arrow:
+                if player's tool's lore contains "&bSpectral Storm":
+                    loop 3 times:
+                        shoot a spectral arrow from player
+                        remove 1 spectral arrow from player's inventory
+                        set {_arrow} to last shot spectral arrow
+                        set int tag "MinigunBullet" of custom nbt of {_arrow} to 1
+                    play sound "entity.zombie.attack_iron_door" with volume 0.2 and pitch 15 at player
+                else:
+                    shoot a spectral arrow from player
+                    play sound "entity.zombie.attack_iron_door" with volume 0.2 and pitch 15 at player
+                    remove 1 spectral arrow from player's inventory
+                    set {_arrow} to last shot spectral arrow
+                    set int tag "MinigunBullet" of custom nbt of {_arrow} to 1
+            wait 1 tick
+
+on projectile hit:
+    if int tag "MinigunBullet" of custom nbt of projectile is 1:
+        wait 5 ticks
+        delete the projectile
+
+on damage:
+    if string tag "ci.item" of custom nbt of attacker's tool is "minigun":
+        if damage cause was projectile:
+            wait 1 tick
+            set victim's invulnerability time to 0 seconds
+
