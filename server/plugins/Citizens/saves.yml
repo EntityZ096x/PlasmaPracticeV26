@@ -1,5 +1,5 @@
 # Citizens NPC Storage
-last-created-npc-id: 332
+last-created-npc-id: 336
 npc:
   '0':
     metadata:
@@ -37,9 +37,9 @@ npc:
         x: 3.5
         y: 64.0
         z: -5.5
-        bodyYaw: 68.11868
-        pitch: 5.0215
-        yaw: 68.1187
+        bodyYaw: 73.25023
+        pitch: 0.0
+        yaw: 73.2502
       type: PLAYER
       gravity:
         enabled: true
@@ -82,9 +82,9 @@ npc:
         x: 5.5
         y: 64.0
         z: 5.5
-        bodyYaw: 119.05533
-        pitch: 1.2403
-        yaw: 139.0553
+        bodyYaw: 131.1748
+        pitch: 0.0
+        yaw: 142.6064
       type: PLAYER
     traitnames: owner,scoreboardtrait,spawned,rotationtrait,commandtrait,skintrait,leashedtrait,lookclose,location,type,inventory,chunktickettrait
     name: gotomainworld
@@ -128,9 +128,9 @@ npc:
         x: -2.5
         y: 64.0
         z: -5.5
-        bodyYaw: -18.74186
-        pitch: 12.5858
-        yaw: -18.7419
+        bodyYaw: -26.750473
+        pitch: 0.0
+        yaw: -26.7505
       type: PLAYER
       gravity:
         enabled: true
@@ -216,9 +216,9 @@ npc:
         x: -4.5
         y: 63.0
         z: -9.5
-        bodyYaw: -23.956474
-        pitch: -4.2694
-        yaw: -23.9565
+        bodyYaw: -26.617329
+        pitch: -9.1219
+        yaw: -26.6173
       type: PLAYER
     traitnames: owner,scoreboardtrait,spawned,rotationtrait,commandtrait,skintrait,leashedtrait,lookclose,location,type,inventory,chunktickettrait
     name: Events

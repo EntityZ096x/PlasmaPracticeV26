@@ -1,0 +1,20 @@
+[2026/12/15 12:55:52 INFO]:           __             _       
+[2026/12/15 12:55:52 INFO]:   _ __   / /  ___   __ _(_)_ __  
+[2026/12/15 12:55:52 INFO]:  | '_ \ / /  / _ \ / _` | | '_ \ 
+[2026/12/15 12:55:52 INFO]:  | | | / /__| (_) | (_| | | | | |
+[2026/12/15 12:55:52 INFO]:  |_| |_\____/\___/ \__, |_|_| |_|
+[2026/12/15 12:55:52 INFO]:                   |___/            
+[2026/12/15 12:55:52 INFO]:  By: www.nickuc.com - V 2.0.25
+[2026/12/15 12:55:52 INFO]:  
+[2026/12/15 12:55:52 DEBUG]: Loading the messages_en.yml message file...
+[2026/12/15 12:55:52 DEBUG]: Messages were loaded in 198 ms (single file).
+[2026/12/15 12:55:52 DEBUG]: Settings were loaded in 298 ms.
+[2026/12/15 12:55:52 DEBUG]: Loading database...
+[2026/12/15 12:55:53 DEBUG]: Starting logger filter...
+[2026/12/15 12:55:53 INFO]: Loading packetevents-velocity 2.14.0-SNAPSHOT...
+[2026/12/15 13:01:01 DEBUG]: [SQLite] [UPDATE]: "UPDATE `nlogin` SET `last_name` = 'EntityZ096x', `unique_id` = 2ee83cb0186f329dbb3e2dd2a293057c,  `mojang_id` = null,  `bedrock_id` = null,  `password` = '$2a$10$MtNMr8POMq8PLeYW.scot.Kt8Z2FT8jbM4gujHTDUxkU8lwHJUhy2', `last_ip` = '77.172.157.87', `creation_date` = 2026-12-04 16:38:40.791, `last_seen` = 2026-12-15 13:01:01.069, `email` = null, `discord` = null, `settings` = '{"settings":[{"value":"mainserver","key":"last-server"},{"value":"en","key":"language"}],"version":0}' WHERE `ai` = 1" (applied to [last_ip, last_seen, settings] columns)
+[2026/12/15 13:01:01 INFO]: The user EntityZ096x has successfully logged in. (using password = true, caller = com.nickuc.login.χΣυσφλελΣμεψξ.a(:114))
+[2026/12/15 13:23:11 DEBUG]: [SQLite] [UPDATE]: "UPDATE `nlogin` SET `last_name` = 'EntityZ096x', `unique_id` = 2ee83cb0186f329dbb3e2dd2a293057c,  `mojang_id` = null,  `bedrock_id` = null,  `password` = '$2a$10$MtNMr8POMq8PLeYW.scot.Kt8Z2FT8jbM4gujHTDUxkU8lwHJUhy2', `last_ip` = '77.172.157.87', `creation_date` = 2026-12-04 16:38:40.791, `last_seen` = 2026-12-15 13:23:11.888, `email` = null, `discord` = null, `settings` = '{"settings":[{"value":"mainserver","key":"last-server"},{"value":"en","key":"language"}],"version":0}' WHERE `ai` = 1" (applied to [last_seen, settings] columns)
+[2026/12/15 13:48:32 DEBUG]: [SQLite] [UPDATE]: "UPDATE `nlogin` SET `last_name` = 'EntityZ096x', `unique_id` = 2ee83cb0186f329dbb3e2dd2a293057c,  `mojang_id` = null,  `bedrock_id` = null,  `password` = '$2a$10$MtNMr8POMq8PLeYW.scot.Kt8Z2FT8jbM4gujHTDUxkU8lwHJUhy2', `last_ip` = '77.172.157.87', `creation_date` = 2026-12-04 16:38:40.791, `last_seen` = 2026-12-15 13:48:32.616, `email` = null, `discord` = null, `settings` = '{"settings":[{"value":"mainserver","key":"last-server"},{"value":"en","key":"language"}],"version":0}' WHERE `ai` = 1" (applied to [last_ip, last_seen, settings] columns)
+[2026/12/15 13:48:32 INFO]: The user EntityZ096x has successfully logged in. (using password = true, caller = com.nickuc.login.χΣυσφλελΣμεψξ.a(:114))
+[2026/12/15 15:05:08 DEBUG]: [SQLite] [UPDATE]: "UPDATE `nlogin` SET `last_name` = 'EntityZ096x', `unique_id` = 2ee83cb0186f329dbb3e2dd2a293057c,  `mojang_id` = null,  `bedrock_id` = null,  `password` = '$2a$10$MtNMr8POMq8PLeYW.scot.Kt8Z2FT8jbM4gujHTDUxkU8lwHJUhy2', `last_ip` = '77.172.157.87', `creation_date` = 2026-12-04 16:38:40.791, `last_seen` = 2026-12-15 15:05:08.221, `email` = null, `discord` = null, `settings` = '{"settings":[{"value":"mainserver","key":"last-server"},{"value":"en","key":"language"}],"version":0}' WHERE `ai` = 1" (applied to [last_seen, settings] columns)

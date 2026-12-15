@@ -7,7 +7,6 @@ command /test [<text>]:
         set {_npc} to {dummy::%player%}
         set {_uuid} to "%uuid of {_npc}%"
 
-        # Capture the player's location ONCE
         set {_target} to location of player
         set {PlayerPathfind::%{_uuid}%::target} to {_target}
 
@@ -29,8 +28,11 @@ command /test [<text>]:
                     wait 2 ticks
             else:
                 loop 10000 times:
-                    if distance between {_npc} and {PlayerPathfind::%{_uuid}%::target} < 2:
+                    if distance between {_npc} and {_target} < 2:
                         send "[PlayerPathfind] pathfinding complete!" to console
+                        stop
+                    if {_npc} is dead:
+                        send "[PlayerPathfind] npc is gone, stopping pathfinding!" to console
                         stop
 
                     set {_lastvisiblewaypoint} to {PlayerPathfind::%{_uuid}%::route::waypoints::1}

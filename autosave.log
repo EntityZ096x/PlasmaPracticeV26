@@ -185,3 +185,6 @@
 [0;37m[2026-12-15 12:23:06] ========== PUSH ATTEMPT 1/5 ==========[0m
 [0;31m[2026-12-15 12:23:06] FAILED: Push failed.[0m
 [1;33m[2026-12-15 12:23:06] Retrying in 30 seconds...[0m
+[0;32m[2026-12-15 22:00:42] Backup manager started successfully![0m
+[0;37m[2026-12-15 22:00:42] ========== STARTING BACKUP ==========[0m
+[0;37m[2026-12-15 22:00:49] Changed files detected: 127[0m

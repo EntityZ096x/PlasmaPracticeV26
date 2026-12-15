@@ -10,6 +10,12 @@ function Dummy_AI(p: player):
         if {_npc} is dead:
             stop
         set {_mode} to {dummy::%{_p}%::AI}
+
+        if {_npc}'s chestplate is not a elytra:
+            set gliding of {_npc} to false
+        if {_npc} is on the ground:
+            set gliding of {_npc} to false
+
         if {_mode} is "blocking":
             make {_npc} look at location of {_target}
             if {_shield} is false:
@@ -24,11 +30,12 @@ function Dummy_AI(p: player):
             set citizen using held item of {_npc} to false
             set {_shield} to false
         if {_mode} is "idle":
-            make {_npc} look at location of {_target}
+            # do nothing
+
         if {_mode} is "follow":
-            make {_npc} look at location of {_target}
             set {_distance} to distance between {_npc} and {_target}
             if {_distance} <= 3:
+                force {_npc} to look at {_target}'s location
                 delete {PlayerPathfind::%{_uuid}%::route::*}
                 set {_hasRoute} to false
             else:
