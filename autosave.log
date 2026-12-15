@@ -181,3 +181,7 @@
 [0;32m[2026-12-15 12:22:54] Backup manager started successfully![0m
 [0;37m[2026-12-15 12:22:54] ========== STARTING BACKUP ==========[0m
 [0;37m[2026-12-15 12:23:06] Changed files detected: 1[0m
+[0;32m[2026-12-15 12:23:06] SUCCESS: Commit created![0m
+[0;37m[2026-12-15 12:23:06] ========== PUSH ATTEMPT 1/5 ==========[0m
+[0;31m[2026-12-15 12:23:06] FAILED: Push failed.[0m
+[1;33m[2026-12-15 12:23:06] Retrying in 30 seconds...[0m
